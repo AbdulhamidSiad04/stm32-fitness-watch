@@ -70,7 +70,7 @@
       <file file_name="../Lib/i2c.c" />
       <file file_name="../Lib/i2c.h" />
       <file file_name="main.c">
-        <configuration Name="Debug" c_user_include_directories="../../Lib" />
+        <configuration Name="Debug" c_user_include_directories="../Lib" />
       </file>
       <file file_name="../Lib/README.md" />
       <file file_name="../Lib/spi.c" />
