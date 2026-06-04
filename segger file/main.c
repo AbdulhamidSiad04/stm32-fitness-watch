@@ -22,7 +22,9 @@ int main(void)
     // PA9 = AF6 -> I2C1_SCL
     GPIO_InitAlternateF(GPIOB, 9, 6);
     GPIO_InitAlternateF(GPIOA, 9, 6);
- 
+    // Set PA9 and PB9 as open-drain
+    GPIOA->OTYPER |= (1 << 9);  // SCL open-drain
+    GPIOB->OTYPER |= (1 << 9);  // SDA open-drain
 
     // enable I2C1 peripheral clock
     RCC->APBENR1 |= RCC_APBENR1_I2C1EN;
@@ -36,14 +38,13 @@ int main(void)
     _USART_TxString(USART2, "Scanning for devices...\r\n\r\n");
 
     // scans all 127 addresses and print any that respond
-    I2C_ScanFirstAddr(I2C1);
+    //I2C_ScanFirstAddr(I2C1);
 
     _USART_TxString(USART2, "\r\nScan complete\r\n");
     _USART_TxString(USART2, "Expected: 0x3c (OLED), 0x57 (AT24C32 EEPROM), 0x68 (DS3231), 0x69 (MPU6050)\r\n");
 
     while(1)
     {
-        I2C_ScanFirstAddr(I2C1);
-       for(volatile int i = 0; i < 500000; i++);
+     I2C_ScanFirstAddr(I2C1);
     }
 }
