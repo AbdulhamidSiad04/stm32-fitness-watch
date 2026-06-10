@@ -48,6 +48,8 @@ purpose :function to get the time from  the ds3231 over I2C and stores it in the
         because the datasheet shows 0x07 to be about alarm something like that.
 param : i2c and t: i2c is the peripheral to use and t is just a pointer to DS3231_Time struct in  my h file
         and that will be where results will be stored
+
+returns  : void
 */
 void DS3231_getTime(I2C_TypeDef* i2c, DS3231_Time* t)
 {
@@ -60,7 +62,7 @@ void DS3231_getTime(I2C_TypeDef* i2c, DS3231_Time* t)
     //so buf[2] = hours register = 0x02 lets say time of 13:00:00 DS3231 = buf[2] = 0x13
     //datasheet says During a multibyte access, when the address pointer reaches the end of the register space, it wraps around to location 00h
     //and 0x13 in binary = 0001 0011 then i will convert that from bcd to decimal using my helper bsc_To_decimal(buf[2])
-    //and then bitwise and it with 0x3F to make bit6 0 so that the clock hour is 24 or istead of 12 
+    //and then bitwise and it with 0x3F to make bit6 0 so that the clock hour is 24 or instead of 12 
     //and also keeps bit 7 a 0 it's 0 anyways at the start.
 
     //hours register reading ,converting and masking
@@ -86,5 +88,40 @@ void DS3231_getTime(I2C_TypeDef* i2c, DS3231_Time* t)
     t->month = bcd_To_decimal(buf[5] & 0x7F);
     //year register reading and converting
     t->year = bcd_To_decimal(buf[6]);
+}
+
+/*
+purpose:it will write time to the DS3231 over I2C to set the clock takes the values
+        from the DS3231_Time struct, and then converts them from decimal to bcd and 
+        then writes them to the DS3231 registers.
+param:  i2c and t: i2c is the peripheral to use and t is just a pointer to DS3231_Time struct in  my h file
+        and it contains the time to set
+return: void
+*/
+void DS3231_setTime(I2C_TypeDef* i2c, DS3231_Time* t)
+{
+    //same as before 7 byte buffer one slot for each time register
+    //this will fill each slot with the bcd converted value from the struct
+    uint8_t buff [7];
+
+    //before writing ti it will convert each value from decimal to bcd using my helper
+    //second register 0x00
+    buff[0] = decimal_To_bcd(t->seconds);
+    //minutes register 0x01
+    buff[1] = decimal_To_bcd(t->minutes);   
+    //hours register 0x02
+    buff[2] = decimal_To_bcd(t->hours) & 0x3F;
+    //days register 0x03
+    buff[3] = decimal_To_bcd(t->day);
+    //date register 0x04
+    buff[4] = decimal_To_bcd(t->date);
+    //month register 0x05
+    buff[5] = decimal_To_bcd(t->month) & 0x7F;  
+    //year register 0x06
+    buff[6] = decimal_To_bcd(t->year);  
+
+    //writes all 7 bytes to DS3231 starting register 0x00
+    //all 7 registers get written in one shot cux DS3231 auto increments
+    I2C_Writereg(i2c,DS3231_ADDY,0x00,buff,7);
 }
 
