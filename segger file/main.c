@@ -3,9 +3,12 @@
 #include "usart.h"
 #include "i2c.h"
 #include "ds3231.h"
+#include "SSD1306.h"
 #include <stdio.h>
 int main(void)
 {   
+    //buffer for the timer
+    char timeStr [10]={0};
 
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
@@ -52,12 +55,26 @@ int main(void)
     //myTime.year = 26;
     ////Write to it once
     //DS3231_setTime(I2C1,&myTime);
-
+    
+    //oled SSD1306 init display
+    _SSD1306_DispInit(_SSD1306_OR_UP);
+    //test
+    // _SSD1306_StringXY(0,0,"Testing");
+    //render pushes it to display
+    // _SSD1306_Render();
     while (1)
     {
         //will keep reading the time
         DS3231_getTime(I2C1,&myTime);
-        printf("Time Now : %02d:%02d:%02d\r\n",myTime.hours,myTime.minutes,myTime.seconds);
+        
+        sprintf(timeStr,"%02d:%02d:%02d\r\n",myTime.hours,myTime.minutes,myTime.seconds);
+        //clears the entire onled Display buffer
+        //this makes sure the old time to not be visible behind the new time
+        _SSD1306_Clear();
+        _SSD1306_StringXY(0,0,timeStr);
+        _SSD1306_Render();
+
+        printf("Time now : %s\r\n",timeStr);
         utiDelay(1000); //1000ms delay to only read and print once per second instead of thousand of times per second 
     }
 }
