@@ -22,7 +22,7 @@ typedef struct {
     uint8_t year;
 } DS3231_Time;
 
-void DS3231_GetTime(I2C_TypeDef* i2c, DS3231_Time* t);
-void DS3231_SetTime(I2C_TypeDef* i2c, DS3231_Time* t);
+void DS3231_getTime(I2C_TypeDef* i2c, DS3231_Time* t);
+void DS3231_setTime(I2C_TypeDef* i2c, DS3231_Time* t);
 
 #endif

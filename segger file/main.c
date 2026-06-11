@@ -2,10 +2,11 @@
 #include "clock.h"
 #include "usart.h"
 #include "i2c.h"
+#include "ds3231.h"
 #include <stdio.h>
-
 int main(void)
-{
+{   
+
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
     _GPIO_ClockEnable(GPIOB);
@@ -18,16 +19,13 @@ int main(void)
 
     // set PB9 as SDA and PA9 as SCL for I2C1 via cube mx
     // alternate function 6 is I2C1 on these pins accoring to the datasheet
-    // PB9 = AF6 -> I2C1_SDA    
+    // PB9 = AF6 -> I2C1_SDA
     // PA9 = AF6 -> I2C1_SCL
     GPIO_InitAlternateF(GPIOB, 9, 6);
     GPIO_InitAlternateF(GPIOA, 9, 6);
-    // Set PA9 and PB9 as open-drain
-    GPIOA->OTYPER |= (1 << 9);  // SCL open-drain
-    GPIOB->OTYPER |= (1 << 9);  // SDA open-drain
 
-    // enable I2C1 peripheral clock
-    RCC->APBENR1 |= RCC_APBENR1_I2C1EN;
+    GPIO_SetOpenDrain(GPIOA, 9); // SCL open-drain
+    GPIO_SetOpenDrain(GPIOB, 9); // SDA open-drain
 
     // init I2C1 at 100kHz standard mode via cube mx
     I2C_Init(I2C1, I2C_Standard);
@@ -38,13 +36,28 @@ int main(void)
     _USART_TxString(USART2, "Scanning for devices...\r\n\r\n");
 
     // scans all 127 addresses and print any that respond
-    //I2C_ScanFirstAddr(I2C1);
-
+    I2C_ScanFirstAddr(I2C1);
     _USART_TxString(USART2, "\r\nScan complete\r\n");
-    _USART_TxString(USART2, "Expected: 0x3c (OLED), 0x57 (AT24C32 EEPROM), 0x68 (DS3231), 0x69 (MPU6050)\r\n");
+    
+    //Created an instance of the DS3231_Time struct to hold the time
+    DS3231_Time myTime;
 
-    while(1)
+    ////sets the time once
+    //myTime.seconds = 40;
+    //myTime.minutes = 19;
+    //myTime.hours = 18;
+    //myTime.day = 4;
+    //myTime.date = 10;
+    //myTime.month = 6;
+    //myTime.year = 26;
+    ////Write to it once
+    //DS3231_setTime(I2C1,&myTime);
+
+    while (1)
     {
-     I2C_ScanFirstAddr(I2C1);
+        //will keep reading the time
+        DS3231_getTime(I2C1,&myTime);
+        printf("Time Now : %02d:%02d:%02d\r\n",myTime.hours,myTime.minutes,myTime.seconds);
+        utiDelay(1000); //1000ms delay to only read and print once per second instead of thousand of times per second 
     }
 }

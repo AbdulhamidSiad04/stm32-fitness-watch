@@ -13,5 +13,5 @@ Output/Debug/Obj/fitness\ watch\ project/main.o: \
   C:\Users\Abdulhamifd\ Siad\OneDrive\ -\ NAIT\Documents\Fitness\ Watch\ Project\stm32-fitness-watch\segger\ file\CMSIS_5\CMSIS\Core\Include\cmsis_gcc.h \
   C:\Users\Abdulhamifd\ Siad\OneDrive\ -\ NAIT\Documents\Fitness\ Watch\ Project\stm32-fitness-watch\segger\ file\CMSIS_5\CMSIS\Core\Include\mpu_armv7.h \
   C:\Users\Abdulhamifd\ Siad\OneDrive\ -\ NAIT\Documents\Fitness\ Watch\ Project\stm32-fitness-watch\segger\ file\STM32G0xx\Device\Include\system_stm32g0xx.h \
-  ..\Lib\clock.h ..\Lib\usart.h ..\Lib\i2c.h \
+  ..\Lib\clock.h ..\Lib\usart.h ..\Lib\i2c.h ..\Lib\ds3231.h \
   C:\Program\ Files\SEGGER\SEGGER\ Embedded\ Studio\ 8.24\include\stdio.h

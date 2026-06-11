@@ -47,7 +47,7 @@ int utiDelayRx(USART_TypeDef *pUSART,int ms)
 int utiDelay(int ms) 
 { 
   for(int i = 0; i < ms; ++i) // assumption is inner (j) loop is 1 ms
-    for(int j = 0; j < 571; ++j)
+    for(int j = 0; j < 3800; ++j)
       //_NOP(); //Atomic NOP from CMSIS
       __asm__ volatile ("nop"); //Inline assembly nop
   return 0;
@@ -232,6 +232,21 @@ int GPIO_InitAlternateF(GPIO_TypeDef * pPort, unsigned int PinNumber,unsigned in
 
   //Lastly will turn on the pin wit the alternate function enabled: mode =alternatefunction
   return _GPIO_SetPinMode(pPort,PinNumber,_GPIO_PinMode_AlternateFunction);
+}
+
+/// @brief Sets a GPIO pin to open-drain output type
+/// @param pPort  : the GPIO port ex GPIOA, GPIOB
+/// @param PinNumber : the pin number 0-15
+void GPIO_SetOpenDrain(GPIO_TypeDef* pPort, int PinNumber)
+{
+    if(!pPort || PinNumber < 0 || PinNumber > 15)
+    {
+        printf("Out of Range Value");
+        return;
+    }
+    // OTYPER register: 0 = push-pull (default), 1 = open-drain
+    // 1 bit per pin so just shift 1 by PinNumber same as ODR
+    pPort->OTYPER |= (1 << PinNumber);
 }
 
 
