@@ -40,3 +40,25 @@ changes its address from 0x68 to 0x69. Now each device has its own
 unique address and everything shows up cleanly on the scanner.
 
 ![Final Addresses](Screenshots/all_addresses_show.png) 
+
+## Hardware
+These are the components I used for this project:
+- STM32 NUCLEO-G031K8 microcontroller
+- MPU6050 accelerometer for step counting
+- SSD1306 128x64 OLED display to show the time and stats
+- DS3231 real time clock with CR2032 battery backup so it keeps time when unplugged
+- AT24C32 EEPROM for storing data
+
+All four devices share the same I2C bus on PB9 (SDA) and PA9 (SCL), 
+both pins configured as open-drain with alternate function 6.
+
+## Progress
+Here is where the project is at right now:
+
+- [x] I2C bus working with all 4 devices responding
+- [x] DS3231 driver written from scratch, reads and sets time
+- [x] Battery backup working, time survives power cycle
+- [x] Time displaying live on the OLED (SSD1306) screen
+- [ ] MPU6050 step counting
+- [ ] Calorie and distance tracking
+- [ ] Final watch assembly
