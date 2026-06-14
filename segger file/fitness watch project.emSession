@@ -57,9 +57,9 @@
   <Watches active="0" update="Never"/>
  </Watch4>
  <Files>
-  <SessionOpenFile windowGroup="DockEditLeft" x="47" y="17" useTextEdit="1" path="main.c" left="0" selected="1" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="23" y="17" useTextEdit="1" path="main.c" left="0" selected="1" top="54" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="27" y="49" useTextEdit="1" path="../Lib/gpio.c" left="0" top="27" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="59" y="52" useTextEdit="1" path="../Lib/gpio.h" left="0" top="29" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="59" y="52" useTextEdit="1" path="../Lib/gpio.h" left="0" top="15" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="13" y="14" useTextEdit="1" path="../Lib/i2c.c" left="0" top="0" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="8" y="646" useTextEdit="1" path="STM32G0xx/Device/Include/stm32g031xx.h" left="0" top="639" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../Lib/SSD1306.h" left="0" top="0" codecName="Default"/>

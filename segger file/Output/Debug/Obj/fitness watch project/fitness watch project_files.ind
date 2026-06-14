@@ -9,6 +9,7 @@
 "Output/Debug/Obj/fitness watch project/SSD1306.o"
 "Output/Debug/Obj/fitness watch project/timer.o"
 "Output/Debug/Obj/fitness watch project/usart.o"
+"Output/Debug/Obj/fitness watch project/mpu6050.o"
 "Output/Debug/Obj/fitness watch project/SEGGER_THUMB_Startup.o"
 "Output/Debug/Obj/fitness watch project/stm32g031xx_Vectors.o"
 "Output/Debug/Obj/fitness watch project/STM32G0xx_Startup.o"

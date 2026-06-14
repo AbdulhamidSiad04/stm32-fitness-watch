@@ -5,6 +5,7 @@
 #include "ds3231.h"
 #include "SSD1306.h"
 #include <stdio.h>
+#include "mpu6050.h"
 int main(void)
 {   
     //buffer for the timer
@@ -42,7 +43,7 @@ int main(void)
     I2C_ScanFirstAddr(I2C1);
     _USART_TxString(USART2, "\r\nScan complete\r\n");
     
-    //Created an instance of the DS3231_Time struct to hold the time
+    //Creates an instance of the DS3231_Time struct to hold the time
     DS3231_Time myTime;
 
     ////sets the time once
@@ -62,6 +63,10 @@ int main(void)
     // _SSD1306_StringXY(0,0,"Testing");
     //render pushes it to display
     // _SSD1306_Render();
+
+    MPU6050_init(I2C1);                     //initialized the mpu6050 sensor
+    uint8_t whoamI = MPU6050_WhoAmI(I2C1);  //verifies the device is connected and responding to the i2c
+    printf("WhoAmI Addy = 0x%02X\r\n",whoamI);
     while (1)
     {
         //will keep reading the time
@@ -75,6 +80,18 @@ int main(void)
         _SSD1306_Render();
 
         printf("Time now : %s\r\n",timeStr);
+        
+        //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
+        MPU6050_Data mpu_data;
+        MPU6050_getData(I2C1, &mpu_data);
+        float magnitude = MPU6050_getMagnitude(&mpu_data);
+        float temp =MPU6050_getTempC(&mpu_data);
+
+        printf("AX:%6d AY:%6d AZ:%6d\r\n",mpu_data.accel_x,mpu_data.accel_y,mpu_data.accel_z);
+        printf("MAG :%.3f Temp :%.2fC\r\n",magnitude,temp);
+        
         utiDelay(1000); //1000ms delay to only read and print once per second instead of thousand of times per second 
+
+
     }
 }
