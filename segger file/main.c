@@ -6,9 +6,14 @@
 #include "SSD1306.h"
 #include <stdio.h>
 #include "mpu6050.h"
+#include "dht11.h"
+#include "timer.h"
+
+
 #define stepThreshold  1.3f              // magnitude muse exceed this to count a step
 #define min_reads_between 5              //each loop iteration is 1 read since delay is 100ms so each loop takes 100ms 
                                          //so read 1=0ms read 2 =200ms and so on 3 reads * 100ms = 300ms minimum between steps
+
 int main(void)
 {   
     //buffer for the timer
@@ -21,6 +26,11 @@ int main(void)
 
     char stepsStr[20] = {0};
     char tempStr[20] = {0};
+   
+    DHT11_Data dht = {0};
+    char humStr[20] = {0};
+    uint32_t dht_counter = 0;
+
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
     _GPIO_ClockEnable(GPIOB);
@@ -80,6 +90,7 @@ int main(void)
     
     //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
     MPU6050_Data mpu_data;
+    Timer_SetDelay_us(TIM3);  // sets TIM3 to 1MHz free running
     while (1)
     {
         //will keep reading the time
@@ -118,8 +129,21 @@ int main(void)
         
         _SSD1306_StringXY(0,2,stepsStr);
         _SSD1306_StringXY(0,4,tempStr);
-        _SSD1306_Render();
 
+        // DHT11 cant be read faster than once every 2 seconds
+        // so will count 20 loops of 100ms each = 2 seconds
+        dht_counter++;
+        if(dht_counter >= 20)
+        {
+            dht_counter = 0;
+            __disable_irq();
+            uint8_t result = DHT11_Read(GPIOA, 8, &dht);
+            __enable_irq();
+            printf("DHT result: %d Hum: %d Temp: %d\r\n", result, dht.humidity, dht.temperature);
+        }
+        sprintf(humStr, "Hum: %d%%", dht.humidity);
+        _SSD1306_StringXY(0, 6, humStr);
+        _SSD1306_Render();
         utiDelay(100);
 
 

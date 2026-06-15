@@ -53,6 +53,13 @@ int utiDelay(int ms)
   return 0;
 }
 
+void utiDelayUs(uint32_t us)
+{
+    for(uint32_t i = 0; i < us; i++)
+        for(volatile uint32_t j = 0; j < 64; j++)
+            __asm__ volatile ("nop");
+}
+
 /// @brief 
 // Optional - turn on the port clock for the provided GPIO port
 // Take no action if the provided port is not recognized

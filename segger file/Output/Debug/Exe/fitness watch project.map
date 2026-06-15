@@ -21,19 +21,21 @@ Memory use by input file:
   Object File                                       RX Code     RO Data     RW Data     ZI Data
   ---------------------------------------------  ----------  ----------  ----------  ----------
   clock.o                                               276                                    
+  dht11.o                                               524          32                        
   ds3231.o                                              162                                    
-  gpio.o                                                504          48                        
+  gpio.o                                                684          48                        
   i2c.o                                               1 098          36                        
-  main.o                                                528         223                        
+  main.o                                                640         267                        
   mpu6050.o                                             394                                    
   SEGGER_THUMB_Startup.o                                 20                                    
   SSD1306.o                                             728         480                   1 032
   stm32g031xx_Vectors.o                                 248                                    
   STM32G0xx_Startup.o                                    56                                    
   system_stm32g0xx.o                                    374          64           4            
+  timer.o                                               304                                    
   usart.o                                               252           9                        
   ---------------------------------------------  ----------  ----------  ----------  ----------
-  Subtotal (12 objects)                               4 640         860           4       1 032
+  Subtotal (14 objects)                               5 760         936           4       1 032
   ---------------------------------------------  ----------  ----------  ----------  ----------
   libc_v6m_t_le_eabi_balanced.a                       6 768         635                        
   mbops_timeops_v6m_t_le_eabi_balanced.a                190         541          20           4
@@ -45,7 +47,7 @@ Memory use by input file:
   ---------------------------------------------  ----------  ----------  ----------  ----------
   Linker created (shared data, fills, blocks):                       72                   2 048
   =============================================  ==========  ==========  ==========  ==========
-  Total:                                             12 432       2 134          36       4 304
+  Total:                                             13 552       2 210          36       4 304
   =============================================  ==========  ==========  ==========  ==========
 
 Memory use by archive member:
@@ -76,10 +78,10 @@ Memory use by archive member:
   utilops.o (libc_v6m_t_le_eabi_balanced.a)              72          24                        
   ---------------------------------------------  ----------  ----------  ----------  ----------
   Subtotal (14 members from 5 archives)               7 792       1 202          32       1 224
-  Objects (12 files)                                  4 640         860           4       1 032
+  Objects (14 files)                                  5 760         936           4       1 032
   Linker created (shared data, fills, blocks):                       72                   2 048
   =============================================  ==========  ==========  ==========  ==========
-  Total:                                             12 432       2 134          36       4 304
+  Total:                                             13 552       2 210          36       4 304
   =============================================  ==========  ==========  ==========  ==========
 
 Memory use by linker:
@@ -91,10 +93,10 @@ Memory use by linker:
   ---------------------------------------------  ----------  ----------  ----------  ----------
   Subtotal (linker created):                                         72                   2 048
   ---------------------------------------------  ----------  ----------  ----------  ----------
-  Objects (12 files)                                  4 640         860           4       1 032
+  Objects (14 files)                                  5 760         936           4       1 032
   Archives (5 files)                                  7 792       1 202          32       1 224
   =============================================  ==========  ==========  ==========  ==========
-  Total:                                             12 432       2 134          36       4 304
+  Total:                                             13 552       2 210          36       4 304
   =============================================  ==========  ==========  ==========  ==========
 
 
@@ -117,222 +119,232 @@ Sections by address:
   08000420-08000457  utiDelay                           56   4  Code  RX  gpio.o
   08000458-080004e7  _GPIO_ClockEnable                 144   4  Code  RX  gpio.o
   080004e8-08000543  _GPIO_SetPinMode                   92   4  Code  RX  gpio.o
-  08000544-080005df  GPIO_InitAlternateF               156   4  Code  RX  gpio.o
-  080005e0-08000617  GPIO_SetOpenDrain                  56   4  Code  RX  gpio.o
-  08000618-0800069b  I2C_Init                          132   4  Code  RX  i2c.o
-  0800069c-0800073f  I2C_ScanFirstAddr                 164   4  Code  RX  i2c.o
-  08000740-0800081f  I2C_Transmit                      224   4  Code  RX  i2c.o
-  08000820-08000913  I2C_Writereg                      244   4  Code  RX  i2c.o
-  08000914-08000a4f  I2C_Readreg                       316   4  Code  RX  i2c.o
-  08000a50-08000c5f  main                              528   4  Code  RX  main.o
-  08000c60-08000c97  _SSD1306_Command8                  56   4  Code  RX  SSD1306.o
-  08000c98-08000cd7  _SSD1306_Command16                 64   4  Code  RX  SSD1306.o
-  08000cd8-08000d1f  _SSD1306_Data                      72   4  Code  RX  SSD1306.o
-  08000d20-08000d6f  _SSD1306_Clear                     80   4  Code  RX  SSD1306.o
-  08000d70-08000dcb  _SSD1306_Render                    92   4  Code  RX  SSD1306.o
-  08000dcc-08000e57  _SSD1306_CharXY                   140   4  Code  RX  SSD1306.o
-  08000e58-08000edb  _USART_Init_USART2                132   4  Code  RX  usart.o
-  08000edc-08000eff  _USART_ClearScreen                 36   4  Code  RX  usart.o
-  08000f00-08000f37  MPU6050_getTempC                   56   4  Code  RX  mpu6050.o
-  08000f38-08000f4b  _start                             20   4  Code  RX  SEGGER_THUMB_Startup.o
-  08000f4c-08000f7b  HardFault_Handler                  48   4  Code  RX  STM32G0xx_Startup.o
-  08000f7c-0800109f  fmodf                             292   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080010a0-080010fb  floorf                             92   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080010fc-080011c7  sqrtf                             204   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080011c8-0800120f  __SEGGER_RTL_pow10f                72   4  Code  RX  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  08001210-08001227  __SEGGER_RTL_aPower2f              24   4  Cnst  RO  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  08001228-0800135b  __aeabi_fadd                      308   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0800135c-08001523  __aeabi_dadd                      456   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001524-08001533  __aeabi_fsub                       16   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001534-080015eb  __aeabi_fmul                      184   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080015ec-0800167f  __aeabi_fdiv                      148   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001680-080016b3  __aeabi_fcmple                     52   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080016b4-080016d3  __aeabi_fcmpeq                     32   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080016d4-08001707  __aeabi_fcmpge                     52   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001708-08001737  __aeabi_fcmpgt                     48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001738-08001767  __aeabi_fcmplt                     48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001768-080017a7  __aeabi_f2ulz                      64   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080017a8-080017cf  __aeabi_i2f                        40   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080017d0-080017ef  __aeabi_ui2f                       32   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080017f0-0800181f  __aeabi_ul2f                       48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001820-08001863  __aeabi_f2d                        68   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001864-080018c7  __aeabi_d2f                       100   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080018c8-080018f7  __aeabi_lmul                       48   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  080018f8-08001937  __aeabi_idiv                       64   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001938-08001947  __aeabi_idivmod                    16   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001948-0800197f  __aeabi_uidiv                      56   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001980-0800198f  __aeabi_uidivmod                   16   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001990-08001a2f  __aeabi_uldivmod                  160   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001a30-08001a37  __aeabi_idiv0                       8   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  08001a38-08001a6f  sprintf                            56   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08001a70-08001ae7  vfprintf_l                        120   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08001ae8-08001b0f  printf                             40   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08001b10-08002813  __SEGGER_RTL_vfprintf_short_float_long
+  08000544-08000577  _GPIO_PinSet                       52   4  Code  RX  gpio.o
+  08000578-080005af  _GPIO_PinClear                     56   4  Code  RX  gpio.o
+  080005b0-080005f7  _GPIO_GetPinIState                 72   4  Code  RX  gpio.o
+  080005f8-08000693  GPIO_InitAlternateF               156   4  Code  RX  gpio.o
+  08000694-080006cb  GPIO_SetOpenDrain                  56   4  Code  RX  gpio.o
+  080006cc-0800074f  I2C_Init                          132   4  Code  RX  i2c.o
+  08000750-080007f3  I2C_ScanFirstAddr                 164   4  Code  RX  i2c.o
+  080007f4-080008d3  I2C_Transmit                      224   4  Code  RX  i2c.o
+  080008d4-080009c7  I2C_Writereg                      244   4  Code  RX  i2c.o
+  080009c8-08000b03  I2C_Readreg                       316   4  Code  RX  i2c.o
+  08000b04-08000d83  main                              640   4  Code  RX  main.o
+  08000d84-08000dbb  _SSD1306_Command8                  56   4  Code  RX  SSD1306.o
+  08000dbc-08000dfb  _SSD1306_Command16                 64   4  Code  RX  SSD1306.o
+  08000dfc-08000e43  _SSD1306_Data                      72   4  Code  RX  SSD1306.o
+  08000e44-08000e93  _SSD1306_Clear                     80   4  Code  RX  SSD1306.o
+  08000e94-08000eef  _SSD1306_Render                    92   4  Code  RX  SSD1306.o
+  08000ef0-08000f7b  _SSD1306_CharXY                   140   4  Code  RX  SSD1306.o
+  08000f7c-0800101f  Timer_EnableClock                 164   4  Code  RX  timer.o
+  08001020-08001083  Timer_SetDelay_us                 100   4  Code  RX  timer.o
+  08001084-08001107  _USART_Init_USART2                132   4  Code  RX  usart.o
+  08001108-0800112b  _USART_ClearScreen                 36   4  Code  RX  usart.o
+  0800112c-08001163  MPU6050_getTempC                   56   4  Code  RX  mpu6050.o
+  08001164-0800136f  DHT11_Read                        524   4  Code  RX  dht11.o
+  08001370-08001383  _start                             20   4  Code  RX  SEGGER_THUMB_Startup.o
+  08001384-080013b3  HardFault_Handler                  48   4  Code  RX  STM32G0xx_Startup.o
+  080013b4-080014d7  fmodf                             292   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  080014d8-08001533  floorf                             92   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001534-080015ff  sqrtf                             204   4  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001600-08001647  __SEGGER_RTL_pow10f                72   4  Code  RX  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001648-0800165f  __SEGGER_RTL_aPower2f              24   4  Cnst  RO  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001660-08001793  __aeabi_fadd                      308   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001794-0800195b  __aeabi_dadd                      456   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0800195c-0800196b  __aeabi_fsub                       16   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0800196c-08001a23  __aeabi_fmul                      184   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001a24-08001ab7  __aeabi_fdiv                      148   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001ab8-08001aeb  __aeabi_fcmple                     52   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001aec-08001b0b  __aeabi_fcmpeq                     32   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001b0c-08001b3f  __aeabi_fcmpge                     52   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001b40-08001b6f  __aeabi_fcmpgt                     48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001b70-08001b9f  __aeabi_fcmplt                     48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001ba0-08001bdf  __aeabi_f2ulz                      64   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001be0-08001c07  __aeabi_i2f                        40   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001c08-08001c27  __aeabi_ui2f                       32   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001c28-08001c57  __aeabi_ul2f                       48   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001c58-08001c9b  __aeabi_f2d                        68   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001c9c-08001cff  __aeabi_d2f                       100   4  Code  RX  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001d00-08001d2f  __aeabi_lmul                       48   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001d30-08001d6f  __aeabi_idiv                       64   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001d70-08001d7f  __aeabi_idivmod                    16   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001d80-08001db7  __aeabi_uidiv                      56   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001db8-08001dc7  __aeabi_uidivmod                   16   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001dc8-08001e67  __aeabi_uldivmod                  160   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001e68-08001e6f  __aeabi_idiv0                       8   4  Code  RX  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  08001e70-08001ea7  sprintf                            56   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001ea8-08001f1f  vfprintf_l                        120   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001f20-08001f47  printf                             40   4  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08001f48-08002c4b  __SEGGER_RTL_vfprintf_short_float_long
                                                      3 332   4  Code  RX  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  08002814-08002847  __SEGGER_RTL_X_file_stat           52   4  Code  RX  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002848-0800289b  _DoInit                            84   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0800289c-08002903  SEGGER_RTT_WriteNoLock            104   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002904-0800293b  SEGGER_RTT_Write                   56   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0800293c-080029a7  strlen                            108   4  Code  RX  strops.o (strops_v6m_t_le_eabi_balanced.a)
-  080029a8-08002a2b  strnlen                           132   4  Code  RX  strops.o (strops_v6m_t_le_eabi_balanced.a)
-  08002a2c-08002a3b  memcpy                             16   4  Code  RX  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  08002a3c-08002a4f  __aeabi_memclr                     20   4  Code  RX  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  08002a50-08002a63  __SEGGER_RTL_current_locale
+  08002c4c-08002c7f  __SEGGER_RTL_X_file_stat           52   4  Code  RX  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08002c80-08002cd3  _DoInit                            84   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08002cd4-08002d3b  SEGGER_RTT_WriteNoLock            104   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08002d3c-08002d73  SEGGER_RTT_Write                   56   4  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08002d74-08002ddf  strlen                            108   4  Code  RX  strops.o (strops_v6m_t_le_eabi_balanced.a)
+  08002de0-08002e63  strnlen                           132   4  Code  RX  strops.o (strops_v6m_t_le_eabi_balanced.a)
+  08002e64-08002e73  memcpy                             16   4  Code  RX  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  08002e74-08002e87  __aeabi_memclr                     20   4  Code  RX  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  08002e88-08002e9b  __SEGGER_RTL_current_locale
                                                         20   4  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002a64-08002a7f  __SEGGER_RTL_ascii_isctype
+  08002e9c-08002eb7  __SEGGER_RTL_ascii_isctype
                                                         28   4  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002a80-08002a9b  __SEGGER_RTL_ascii_iswctype
+  08002eb8-08002ed3  __SEGGER_RTL_ascii_iswctype
                                                         28   4  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002a9c-08002aa7  __SEGGER_RTL_c_locale              12   4  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002aa8-08002ac7  __SEGGER_RTL_codeset_ascii
+  08002ed4-08002edf  __SEGGER_RTL_c_locale              12   4  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  08002ee0-08002eff  __SEGGER_RTL_codeset_ascii
                                                         32   4  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002ac8-08002b1f  __SEGGER_RTL_c_locale_data
+  08002f00-08002f57  __SEGGER_RTL_c_locale_data
                                                         88   4  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002b20-08002b21  SystemInit                          2   2  Code  RX  system_stm32g0xx.o
-  08002b22-08002ba7  DS3231_getTime                    134   2  Code  RX  ds3231.o
-  08002ba8-08002bb9  I2C_IsBusy                         18   2  Code  RX  i2c.o
-  08002bba-08002c03  MPU6050_init                       74   2  Code  RX  mpu6050.o
-  08002c04-08002c05  NMI_Handler                         2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c06-08002c07  SVC_Handler                         2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c08-08002c09  PendSV_Handler                      2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c0a-08002c0b  SysTick_Handler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c0c-08002c0d  WWDG_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c0e-08002c0f  PVD_IRQHandler                      2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c10-08002c11  RTC_TAMP_IRQHandler                 2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c12-08002c13  FLASH_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c14-08002c15  RCC_IRQHandler                      2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c16-08002c17  EXTI0_1_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c18-08002c19  EXTI2_3_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c1a-08002c1b  EXTI4_15_IRQHandler                 2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c1c-08002c1d  DMA1_Channel1_IRQHandler            2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c1e-08002c1f  DMA1_Channel2_3_IRQHandler
+  08002f58-08002f59  SystemInit                          2   2  Code  RX  system_stm32g0xx.o
+  08002f5a-08002fdf  DS3231_getTime                    134   2  Code  RX  ds3231.o
+  08002fe0-08002ff1  I2C_IsBusy                         18   2  Code  RX  i2c.o
+  08002ff2-0800303b  MPU6050_init                       74   2  Code  RX  mpu6050.o
+  0800303c-0800303d  NMI_Handler                         2   2  Code  RX  stm32g031xx_Vectors.o
+  0800303e-0800303f  SVC_Handler                         2   2  Code  RX  stm32g031xx_Vectors.o
+  08003040-08003041  PendSV_Handler                      2   2  Code  RX  stm32g031xx_Vectors.o
+  08003042-08003043  SysTick_Handler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003044-08003045  WWDG_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003046-08003047  PVD_IRQHandler                      2   2  Code  RX  stm32g031xx_Vectors.o
+  08003048-08003049  RTC_TAMP_IRQHandler                 2   2  Code  RX  stm32g031xx_Vectors.o
+  0800304a-0800304b  FLASH_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
+  0800304c-0800304d  RCC_IRQHandler                      2   2  Code  RX  stm32g031xx_Vectors.o
+  0800304e-0800304f  EXTI0_1_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
+  08003050-08003051  EXTI2_3_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
+  08003052-08003053  EXTI4_15_IRQHandler                 2   2  Code  RX  stm32g031xx_Vectors.o
+  08003054-08003055  DMA1_Channel1_IRQHandler            2   2  Code  RX  stm32g031xx_Vectors.o
+  08003056-08003057  DMA1_Channel2_3_IRQHandler
                                                          2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c20-08002c21  DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
+  08003058-08003059  DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
                                                          2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c22-08002c23  ADC1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c24-08002c25  TIM1_BRK_UP_TRG_COM_IRQHandler
+  0800305a-0800305b  ADC1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  0800305c-0800305d  TIM1_BRK_UP_TRG_COM_IRQHandler
                                                          2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c26-08002c27  TIM1_CC_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c28-08002c29  TIM2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c2a-08002c2b  TIM3_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c2c-08002c2d  LPTIM1_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c2e-08002c2f  LPTIM2_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c30-08002c31  TIM14_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c32-08002c33  TIM16_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c34-08002c35  TIM17_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c36-08002c37  I2C1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c38-08002c39  I2C2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c3a-08002c3b  SPI1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c3c-08002c3d  SPI2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c3e-08002c3f  USART1_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c40-08002c41  USART2_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c42-08002c43  LPUART1_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
-  08002c44-08002c55  __SEGGER_RTL_float32_isnan
+  0800305e-0800305f  TIM1_CC_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
+  08003060-08003061  TIM2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003062-08003063  TIM3_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003064-08003065  LPTIM1_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
+  08003066-08003067  LPTIM2_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
+  08003068-08003069  TIM14_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
+  0800306a-0800306b  TIM16_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
+  0800306c-0800306d  TIM17_IRQHandler                    2   2  Code  RX  stm32g031xx_Vectors.o
+  0800306e-0800306f  I2C1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003070-08003071  I2C2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003072-08003073  SPI1_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003074-08003075  SPI2_IRQHandler                     2   2  Code  RX  stm32g031xx_Vectors.o
+  08003076-08003077  USART1_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
+  08003078-08003079  USART2_IRQHandler                   2   2  Code  RX  stm32g031xx_Vectors.o
+  0800307a-0800307b  LPUART1_IRQHandler                  2   2  Code  RX  stm32g031xx_Vectors.o
+  0800307c-0800308d  __SEGGER_RTL_float32_isnan
                                                         18   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002c56-08002c63  __SEGGER_RTL_float32_isinf
+  0800308e-0800309b  __SEGGER_RTL_float32_isinf
                                                         14   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002c64-08002ced  __SEGGER_RTL_putc                 138   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002cee-08002d07  __SEGGER_RTL_prin_flush            26   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002d08-08002d1d  __SEGGER_RTL_pre_padding           22   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002d1e-08002d37  vfprintf                           26   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08002d38-08002d41  __SEGGER_RTL_X_file_write          10   2  Code  RX  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002d42-08002d57  _GetAvailWriteSpace                22   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002d58-08002d91  _WriteNoCheck                      58   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002d92-08002def  _WriteBlocking                     94   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08002df0-08002e1d  __SEGGER_RTL_ascii_mbtowc          46   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002e1e-08002e2b  __SEGGER_RTL_ascii_tolower
+  0800309c-08003125  __SEGGER_RTL_putc                 138   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003126-0800313f  __SEGGER_RTL_prin_flush            26   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003140-08003155  __SEGGER_RTL_pre_padding           22   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003156-0800316f  vfprintf                           26   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003170-08003179  __SEGGER_RTL_X_file_write          10   2  Code  RX  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0800317a-0800318f  _GetAvailWriteSpace                22   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08003190-080031c9  _WriteNoCheck                      58   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  080031ca-08003227  _WriteBlocking                     94   2  Code  RX  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  08003228-08003255  __SEGGER_RTL_ascii_mbtowc          46   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  08003256-08003263  __SEGGER_RTL_ascii_tolower
                                                         14   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002e2c-08002e39  __SEGGER_RTL_ascii_towlower
+  08003264-08003271  __SEGGER_RTL_ascii_towlower
                                                         14   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08002e3a-08002e55  bcd_To_decimal                     28   2  Code  RX  ds3231.o
-  08002e56-08002ed9  _SSD1306_DispInit                 132   2  Code  RX  SSD1306.o
-  08002eda-08002f35  _SSD1306_StringXY                  92   2  Code  RX  SSD1306.o
-  08002f36-08002f55  _USART_TxByte                      32   2  Code  RX  usart.o
-  08002f56-08002f89  _USART_TxString                    52   2  Code  RX  usart.o
-  08002f8a-08002ffd  MPU6050_getData                   116   2  Code  RX  mpu6050.o
-  08002ffe-0800301d  MPU6050_WhoAmI                     32   2  Code  RX  mpu6050.o
-  0800301e-08003091  MPU6050_getMagnitude              116   2  Code  RX  mpu6050.o
-  08003092-08003099  reset_handler                       8   2  Code  RX  STM32G0xx_Startup.o
-  0800309a-080030cd  fwrite                             52   2  Code  RX  fileops.o (libc_v6m_t_le_eabi_balanced.a)
-  080030ce-080030e9  __SEGGER_RTL_float32_isnormal
+  08003272-0800328d  bcd_To_decimal                     28   2  Code  RX  ds3231.o
+  0800328e-08003311  _SSD1306_DispInit                 132   2  Code  RX  SSD1306.o
+  08003312-0800336d  _SSD1306_StringXY                  92   2  Code  RX  SSD1306.o
+  0800336e-08003395  Timer_Delay_us                     40   2  Code  RX  timer.o
+  08003396-080033b5  _USART_TxByte                      32   2  Code  RX  usart.o
+  080033b6-080033e9  _USART_TxString                    52   2  Code  RX  usart.o
+  080033ea-0800345d  MPU6050_getData                   116   2  Code  RX  mpu6050.o
+  0800345e-0800347d  MPU6050_WhoAmI                     32   2  Code  RX  mpu6050.o
+  0800347e-080034f1  MPU6050_getMagnitude              116   2  Code  RX  mpu6050.o
+  080034f2-080034f9  reset_handler                       8   2  Code  RX  STM32G0xx_Startup.o
+  080034fa-0800352d  fwrite                             52   2  Code  RX  fileops.o (libc_v6m_t_le_eabi_balanced.a)
+  0800352e-08003549  __SEGGER_RTL_float32_isnormal
                                                         28   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080030ea-080030ed  __SEGGER_RTL_float32_signbit
+  0800354a-0800354d  __SEGGER_RTL_float32_signbit
                                                          4   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080030ee-08003125  ldexpf                             56   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  08003126-08003149  frexpf                             36   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0800314a-08003151  abs                                 8   2  Code  RX  intops.o (libc_v6m_t_le_eabi_balanced.a)
-  08003152-0800316d  __SEGGER_RTL_print_padding
+  0800354e-08003585  ldexpf                             56   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003586-080035a9  frexpf                             36   2  Code  RX  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  080035aa-080035b1  abs                                 8   2  Code  RX  intops.o (libc_v6m_t_le_eabi_balanced.a)
+  080035b2-080035cd  __SEGGER_RTL_print_padding
                                                         28   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0800316e-08003185  __SEGGER_RTL_init_prin             24   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08003186-08003195  __SEGGER_RTL_stream_write          16   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  08003196-08003199  __SEGGER_RTL_X_file_bufsize
+  080035ce-080035e5  __SEGGER_RTL_init_prin             24   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  080035e6-080035f5  __SEGGER_RTL_stream_write          16   2  Code  RX  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  080035f6-080035f9  __SEGGER_RTL_X_file_bufsize
                                                          4   2  Code  RX  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0800319a-080031a9  __SEGGER_RTL_ascii_wctomb          16   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080031aa-080031b5  __SEGGER_RTL_ascii_toupper
+  080035fa-08003609  __SEGGER_RTL_ascii_wctomb          16   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  0800360a-08003615  __SEGGER_RTL_ascii_toupper
                                                         12   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080031b6-080031c1  __SEGGER_RTL_ascii_towupper
+  08003616-08003621  __SEGGER_RTL_ascii_towupper
                                                         12   2  Code  RX  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080031c2-080031d4  [.rodata..L.str.1]                 19   1  Cnst  RO  gpio.o
-  080031d5-080031ef  [.rodata..L.str]                   27   1  Cnst  RO  main.o
-  080031f0-08003206  [.rodata..L.str.3]                 23   1  Cnst  RO  main.o
-  08003207-0800321d  [.rodata..L.str.6]                 23   1  Cnst  RO  main.o
-  0800321e-08003228  [.rodata..L.str.9]                 11   1  Cnst  RO  main.o
-  08003229-0800322f  [.rodata.libc..L.str]               7   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  08003230-08003286  __SEGGER_RTL_c_locale_month_names
+  08003622-08003634  [.rodata..L.str.1]                 19   1  Cnst  RO  gpio.o
+  08003635-0800364f  [.rodata..L.str]                   27   1  Cnst  RO  main.o
+  08003650-08003666  [.rodata..L.str.3]                 23   1  Cnst  RO  main.o
+  08003667-0800367d  [.rodata..L.str.6]                 23   1  Cnst  RO  main.o
+  0800367e-08003688  [.rodata..L.str.9]                 11   1  Cnst  RO  main.o
+  08003689-0800368f  [.rodata.libc..L.str]               7   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  08003690-080036e6  __SEGGER_RTL_c_locale_month_names
                                                         87   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08003287-0800328d  __SEGGER_RTL_c_locale_am_pm_indicator
+  080036e7-080036ed  __SEGGER_RTL_c_locale_am_pm_indicator
                                                          7   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0800328e-0800329c  __SEGGER_RTL_c_locale_date_time_format
+  080036ee-080036fc  __SEGGER_RTL_c_locale_date_time_format
                                                         15   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0800329d-080032ae  [.rodata..L.str.2]                 18   1  Cnst  RO  main.o
-  080032af-080032e8  __SEGGER_RTL_c_locale_day_names
+  080036fd-0800370e  [.rodata..L.str.2]                 18   1  Cnst  RO  main.o
+  0800370f-08003730  [.rodata..L.str.11]                34   1  Cnst  RO  main.o
+  08003731-0800373a  [.rodata..L.str.12]                10   1  Cnst  RO  main.o
+  0800373b-08003774  __SEGGER_RTL_c_locale_day_names
                                                         58   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080032e9-080032ea  [.rodata.libc..L.str]               2   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080032eb-080032ec  __SEGGER_RTL_data_utf8_period
+  08003775-08003776  [.rodata.libc..L.str]               2   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  08003777-08003778  __SEGGER_RTL_data_utf8_period
                                                          2   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080032ed-08003309  [.rodata..L.str.2]                 29   1  Cnst  RO  gpio.o
-  0800330a-0800331e  [.rodata..L.str.4]                 21   1  Cnst  RO  main.o
-  0800331f-08003323  [.rodata..L.str.2]                  5   1  Cnst  RO  usart.o
-  08003324-08003328  [.rodata.libc..L.str.1]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  08003329-0800332d  [.rodata.libc..L.str.2]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  0800332e-08003332  [.rodata.libc..L.str.3]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  08003333-08003337  [.rodata.libc..L.str.4]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  08003338-08003348  _DoInit._aInitStr                  17   1  Cnst  RO  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08003349-08003351  [.rodata.libc..L.str]               9   1  Cnst  RO  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  08003352-0800335a  __SEGGER_RTL_c_locale_date_format
+  08003779-08003795  [.rodata..L.str.2]                 29   1  Cnst  RO  gpio.o
+  08003796-080037aa  [.rodata..L.str.4]                 21   1  Cnst  RO  main.o
+  080037ab-080037af  [.rodata..L.str.2]                  5   1  Cnst  RO  usart.o
+  080037b0-080037b4  [.rodata.libc..L.str.1]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  080037b5-080037b9  [.rodata.libc..L.str.2]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  080037ba-080037be  [.rodata.libc..L.str.3]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  080037bf-080037c3  [.rodata.libc..L.str.4]             5   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  080037c4-080037d4  _DoInit._aInitStr                  17   1  Cnst  RO  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  080037d5-080037dd  [.rodata.libc..L.str]               9   1  Cnst  RO  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  080037de-080037e6  __SEGGER_RTL_c_locale_date_format
                                                          9   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0800335b-08003363  __SEGGER_RTL_c_locale_time_format
+  080037e7-080037ef  __SEGGER_RTL_c_locale_time_format
                                                          9   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08003364-08003380  __SEGGER_RTL_c_locale_abbrev_day_names
+  080037f0-0800380c  __SEGGER_RTL_c_locale_abbrev_day_names
                                                         29   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08003381-080033b1  __SEGGER_RTL_c_locale_abbrev_month_names
+  0800380d-0800383d  __SEGGER_RTL_c_locale_abbrev_month_names
                                                         49   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080033b2-080033b2  __SEGGER_RTL_data_empty_string
+  0800383e-0800383e  __SEGGER_RTL_data_empty_string
                                                          1   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080033b3-080033bf  __SEGGER_RTL_ascii_ctype_mask
+  0800383f-0800384b  __SEGGER_RTL_ascii_ctype_mask
                                                         13   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  080033c0-080033c3  [.init_array]                       4   4  ----  --  STM32G0xx_Startup.o
-  080033c4-080033e7  [.rodata..L.str]                   36   1  Cnst  RO  i2c.o
-  080033e8-08003403  [.rodata..L.str.1]                 28   1  Cnst  RO  main.o
-  08003404-08003413  [.rodata..L.str.5]                 16   1  Cnst  RO  main.o
-  08003414-0800342b  [.rodata..L.str.7]                 24   1  Cnst  RO  main.o
-  0800342c-0800343f  [.rodata..L.str.8]                 20   1  Cnst  RO  main.o
-  08003440-0800344b  [.rodata..L.str.10]                12   1  Cnst  RO  main.o
-  0800344c-0800362b  _CharMap                          480   1  Cnst  RO  SSD1306.o
-  0800362c-0800362f  [.rodata..L.str.3]                  4   1  Cnst  RO  usart.o
-  08003630-080037af  __SEGGER_RTL_aSqrtData            384   1  Cnst  RO  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  080037b0-080037bf  __SEGGER_RTL_hex_uc                16   1  Cnst  RO  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  080037c0-080037cf  __SEGGER_RTL_hex_lc                16   1  Cnst  RO  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  080037d0-080037d3  [.rodata.libc..L.str.5]             4   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  080037d4-080037d7  [.rodata.libc..L.str.6]             4   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  080037d8-08003857  __SEGGER_RTL_ascii_ctype_map
+  0800384c-0800384f  [.init_array]                       4   4  ----  --  STM32G0xx_Startup.o
+  08003850-08003873  [.rodata..L.str]                   36   1  Cnst  RO  i2c.o
+  08003874-0800388f  [.rodata..L.str.1]                 28   1  Cnst  RO  main.o
+  08003890-0800389f  [.rodata..L.str.5]                 16   1  Cnst  RO  main.o
+  080038a0-080038b7  [.rodata..L.str.7]                 24   1  Cnst  RO  main.o
+  080038b8-080038cb  [.rodata..L.str.8]                 20   1  Cnst  RO  main.o
+  080038cc-080038d7  [.rodata..L.str.10]                12   1  Cnst  RO  main.o
+  080038d8-08003ab7  _CharMap                          480   1  Cnst  RO  SSD1306.o
+  08003ab8-08003abb  [.rodata..L.str.3]                  4   1  Cnst  RO  usart.o
+  08003abc-08003adb  [.rodata..L.str]                   32   1  Cnst  RO  dht11.o
+  08003adc-08003c5b  __SEGGER_RTL_aSqrtData            384   1  Cnst  RO  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003c5c-08003c6b  __SEGGER_RTL_hex_uc                16   1  Cnst  RO  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003c6c-08003c7b  __SEGGER_RTL_hex_lc                16   1  Cnst  RO  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  08003c7c-08003c7f  [.rodata.libc..L.str.5]             4   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  08003c80-08003c83  [.rodata.libc..L.str.6]             4   1  Cnst  RO  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  08003c84-08003d03  __SEGGER_RTL_ascii_ctype_map
                                                        128   1  Cnst  RO  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  08003858-0800387b  __SEGGER_init_ctors                36   4  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  0800387c-0800389f  __SEGGER_init_table__              36   4  Cnst  RO  [ Linker created ]
-  080038a0-080038c3  __SEGGER_init_data__               36   4  Cnst  RO  [ Linker created ]
-  080038c4-080038d5  __SEGGER_init_zero                 18   2  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  080038d6-080038e9  __SEGGER_init_copy                 20   2  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  080038ea-1fffffff  ( UNUSED .=.+402638614 )   402 638 614
+  08003d04-08003d27  __SEGGER_init_ctors                36   4  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  08003d28-08003d4b  __SEGGER_init_table__              36   4  Cnst  RO  [ Linker created ]
+  08003d4c-08003d6f  __SEGGER_init_data__               36   4  Cnst  RO  [ Linker created ]
+  08003d70-08003d81  __SEGGER_init_zero                 18   2  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  08003d82-08003d95  __SEGGER_init_copy                 20   2  Code  RX  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  08003d96-1fffffff  ( UNUSED .=.+402637418 )   402 637 418
                                                              -  ----  -   -
   20000000-200000a7  _SEGGER_RTT                       168   4  Zero  ZI  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   200000a8-200000ab  __SEGGER_RTL_stdout_file            4   4  Zero  ZI  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
@@ -363,177 +375,184 @@ Function symbols by name:
 
   Symbol name                   Address        Size  Align  Type  Bd  Object File
   -------------------------  ----------  ----------  -----  ----  --  -----------
-  ADC1_IRQHandler            0x08002C23                  2  Code  Wk  stm32g031xx_Vectors.o
+  ADC1_IRQHandler            0x0800305B                  2  Code  Wk  stm32g031xx_Vectors.o
+  DHT11_Read                 0x08001165         524      4  Code  Gb  dht11.o
   DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
-                             0x08002C21                  2  Code  Wk  stm32g031xx_Vectors.o
-  DMA1_Channel1_IRQHandler   0x08002C1D                  2  Code  Wk  stm32g031xx_Vectors.o
+                             0x08003059                  2  Code  Wk  stm32g031xx_Vectors.o
+  DMA1_Channel1_IRQHandler   0x08003055                  2  Code  Wk  stm32g031xx_Vectors.o
   DMA1_Channel2_3_IRQHandler
-                             0x08002C1F                  2  Code  Wk  stm32g031xx_Vectors.o
-  DS3231_getTime             0x08002B23         134      2  Code  Gb  ds3231.o
-  EXTI0_1_IRQHandler         0x08002C17                  2  Code  Wk  stm32g031xx_Vectors.o
-  EXTI2_3_IRQHandler         0x08002C19                  2  Code  Wk  stm32g031xx_Vectors.o
-  EXTI4_15_IRQHandler        0x08002C1B                  2  Code  Wk  stm32g031xx_Vectors.o
-  FLASH_IRQHandler           0x08002C13                  2  Code  Wk  stm32g031xx_Vectors.o
-  GPIO_InitAlternateF        0x08000545         156      4  Code  Gb  gpio.o
-  GPIO_SetOpenDrain          0x080005E1          56      4  Code  Gb  gpio.o
-  HardFault_Handler          0x08000F4D                  4  Code  Wk  STM32G0xx_Startup.o
-  I2C1_IRQHandler            0x08002C37                  2  Code  Wk  stm32g031xx_Vectors.o
-  I2C2_IRQHandler            0x08002C39                  2  Code  Wk  stm32g031xx_Vectors.o
-  I2C_Init                   0x08000619         132      4  Code  Gb  i2c.o
-  I2C_IsBusy                 0x08002BA9          18      2  Code  Gb  i2c.o
-  I2C_Readreg                0x08000915         316      4  Code  Gb  i2c.o
-  I2C_ScanFirstAddr          0x0800069D         164      4  Code  Gb  i2c.o
-  I2C_Transmit               0x08000741         224      4  Code  Gb  i2c.o
-  I2C_Writereg               0x08000821         244      4  Code  Gb  i2c.o
-  LPTIM1_IRQHandler          0x08002C2D                  2  Code  Wk  stm32g031xx_Vectors.o
-  LPTIM2_IRQHandler          0x08002C2F                  2  Code  Wk  stm32g031xx_Vectors.o
-  LPUART1_IRQHandler         0x08002C43                  2  Code  Wk  stm32g031xx_Vectors.o
-  MPU6050_WhoAmI             0x08002FFF          32      2  Code  Gb  mpu6050.o
-  MPU6050_getData            0x08002F8B         116      2  Code  Gb  mpu6050.o
-  MPU6050_getMagnitude       0x0800301F         116      2  Code  Gb  mpu6050.o
-  MPU6050_getTempC           0x08000F01          56      4  Code  Gb  mpu6050.o
-  MPU6050_init               0x08002BBB          74      2  Code  Gb  mpu6050.o
-  NMI_Handler                0x08002C05                  2  Code  Wk  stm32g031xx_Vectors.o
-  PVD_IRQHandler             0x08002C0F                  2  Code  Wk  stm32g031xx_Vectors.o
-  PendSV_Handler             0x08002C09                  2  Code  Wk  stm32g031xx_Vectors.o
-  RCC_IRQHandler             0x08002C15                  2  Code  Wk  stm32g031xx_Vectors.o
-  RTC_TAMP_IRQHandler        0x08002C11                  2  Code  Wk  stm32g031xx_Vectors.o
-  Reset_Handler              0x08003093                  2  Code  Gb  STM32G0xx_Startup.o
-  SEGGER_RTT_Write           0x08002905          56      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  SEGGER_RTT_WriteNoLock     0x0800289D         104      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  SPI1_IRQHandler            0x08002C3B                  2  Code  Wk  stm32g031xx_Vectors.o
-  SPI2_IRQHandler            0x08002C3D                  2  Code  Wk  stm32g031xx_Vectors.o
-  SVC_Handler                0x08002C07                  2  Code  Wk  stm32g031xx_Vectors.o
-  SysTick_Handler            0x08002C0B                  2  Code  Wk  stm32g031xx_Vectors.o
+                             0x08003057                  2  Code  Wk  stm32g031xx_Vectors.o
+  DS3231_getTime             0x08002F5B         134      2  Code  Gb  ds3231.o
+  EXTI0_1_IRQHandler         0x0800304F                  2  Code  Wk  stm32g031xx_Vectors.o
+  EXTI2_3_IRQHandler         0x08003051                  2  Code  Wk  stm32g031xx_Vectors.o
+  EXTI4_15_IRQHandler        0x08003053                  2  Code  Wk  stm32g031xx_Vectors.o
+  FLASH_IRQHandler           0x0800304B                  2  Code  Wk  stm32g031xx_Vectors.o
+  GPIO_InitAlternateF        0x080005F9         156      4  Code  Gb  gpio.o
+  GPIO_SetOpenDrain          0x08000695          56      4  Code  Gb  gpio.o
+  HardFault_Handler          0x08001385                  4  Code  Wk  STM32G0xx_Startup.o
+  I2C1_IRQHandler            0x0800306F                  2  Code  Wk  stm32g031xx_Vectors.o
+  I2C2_IRQHandler            0x08003071                  2  Code  Wk  stm32g031xx_Vectors.o
+  I2C_Init                   0x080006CD         132      4  Code  Gb  i2c.o
+  I2C_IsBusy                 0x08002FE1          18      2  Code  Gb  i2c.o
+  I2C_Readreg                0x080009C9         316      4  Code  Gb  i2c.o
+  I2C_ScanFirstAddr          0x08000751         164      4  Code  Gb  i2c.o
+  I2C_Transmit               0x080007F5         224      4  Code  Gb  i2c.o
+  I2C_Writereg               0x080008D5         244      4  Code  Gb  i2c.o
+  LPTIM1_IRQHandler          0x08003065                  2  Code  Wk  stm32g031xx_Vectors.o
+  LPTIM2_IRQHandler          0x08003067                  2  Code  Wk  stm32g031xx_Vectors.o
+  LPUART1_IRQHandler         0x0800307B                  2  Code  Wk  stm32g031xx_Vectors.o
+  MPU6050_WhoAmI             0x0800345F          32      2  Code  Gb  mpu6050.o
+  MPU6050_getData            0x080033EB         116      2  Code  Gb  mpu6050.o
+  MPU6050_getMagnitude       0x0800347F         116      2  Code  Gb  mpu6050.o
+  MPU6050_getTempC           0x0800112D          56      4  Code  Gb  mpu6050.o
+  MPU6050_init               0x08002FF3          74      2  Code  Gb  mpu6050.o
+  NMI_Handler                0x0800303D                  2  Code  Wk  stm32g031xx_Vectors.o
+  PVD_IRQHandler             0x08003047                  2  Code  Wk  stm32g031xx_Vectors.o
+  PendSV_Handler             0x08003041                  2  Code  Wk  stm32g031xx_Vectors.o
+  RCC_IRQHandler             0x0800304D                  2  Code  Wk  stm32g031xx_Vectors.o
+  RTC_TAMP_IRQHandler        0x08003049                  2  Code  Wk  stm32g031xx_Vectors.o
+  Reset_Handler              0x080034F3                  2  Code  Gb  STM32G0xx_Startup.o
+  SEGGER_RTT_Write           0x08002D3D          56      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  SEGGER_RTT_WriteNoLock     0x08002CD5         104      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  SPI1_IRQHandler            0x08003073                  2  Code  Wk  stm32g031xx_Vectors.o
+  SPI2_IRQHandler            0x08003075                  2  Code  Wk  stm32g031xx_Vectors.o
+  SVC_Handler                0x0800303F                  2  Code  Wk  stm32g031xx_Vectors.o
+  SysTick_Handler            0x08003043                  2  Code  Wk  stm32g031xx_Vectors.o
   SystemCoreClockUpdate      0x08000159         372      4  Code  Gb  system_stm32g0xx.o
-  SystemInit                 0x08002B21           2      2  Code  Gb  system_stm32g0xx.o
-  TIM14_IRQHandler           0x08002C31                  2  Code  Wk  stm32g031xx_Vectors.o
-  TIM16_IRQHandler           0x08002C33                  2  Code  Wk  stm32g031xx_Vectors.o
-  TIM17_IRQHandler           0x08002C35                  2  Code  Wk  stm32g031xx_Vectors.o
+  SystemInit                 0x08002F59           2      2  Code  Gb  system_stm32g0xx.o
+  TIM14_IRQHandler           0x08003069                  2  Code  Wk  stm32g031xx_Vectors.o
+  TIM16_IRQHandler           0x0800306B                  2  Code  Wk  stm32g031xx_Vectors.o
+  TIM17_IRQHandler           0x0800306D                  2  Code  Wk  stm32g031xx_Vectors.o
   TIM1_BRK_UP_TRG_COM_IRQHandler
-                             0x08002C25                  2  Code  Wk  stm32g031xx_Vectors.o
-  TIM1_CC_IRQHandler         0x08002C27                  2  Code  Wk  stm32g031xx_Vectors.o
-  TIM2_IRQHandler            0x08002C29                  2  Code  Wk  stm32g031xx_Vectors.o
-  TIM3_IRQHandler            0x08002C2B                  2  Code  Wk  stm32g031xx_Vectors.o
-  USART1_IRQHandler          0x08002C3F                  2  Code  Wk  stm32g031xx_Vectors.o
-  USART2_IRQHandler          0x08002C41                  2  Code  Wk  stm32g031xx_Vectors.o
-  WWDG_IRQHandler            0x08002C0D                  2  Code  Wk  stm32g031xx_Vectors.o
+                             0x0800305D                  2  Code  Wk  stm32g031xx_Vectors.o
+  TIM1_CC_IRQHandler         0x0800305F                  2  Code  Wk  stm32g031xx_Vectors.o
+  TIM2_IRQHandler            0x08003061                  2  Code  Wk  stm32g031xx_Vectors.o
+  TIM3_IRQHandler            0x08003063                  2  Code  Wk  stm32g031xx_Vectors.o
+  Timer_Delay_us             0x0800336F          40      2  Code  Gb  timer.o
+  Timer_EnableClock          0x08000F7D         164      4  Code  Lc  timer.o
+  Timer_SetDelay_us          0x08001021         100      4  Code  Gb  timer.o
+  USART1_IRQHandler          0x08003077                  2  Code  Wk  stm32g031xx_Vectors.o
+  USART2_IRQHandler          0x08003079                  2  Code  Wk  stm32g031xx_Vectors.o
+  WWDG_IRQHandler            0x08003045                  2  Code  Wk  stm32g031xx_Vectors.o
   _CLOCK_PLL_To_64           0x0800030D         276      4  Code  Gb  clock.o
-  _DoInit                    0x08002849          84      4  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  _DoInit                    0x08002C81          84      4  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   _GPIO_ClockEnable          0x08000459         144      4  Code  Gb  gpio.o
+  _GPIO_GetPinIState         0x080005B1          72      4  Code  Gb  gpio.o
+  _GPIO_PinClear             0x08000579          56      4  Code  Gb  gpio.o
+  _GPIO_PinSet               0x08000545          52      4  Code  Gb  gpio.o
   _GPIO_SetPinMode           0x080004E9          92      4  Code  Gb  gpio.o
-  _GetAvailWriteSpace        0x08002D43          22      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  _SSD1306_CharXY            0x08000DCD         140      4  Code  Gb  SSD1306.o
-  _SSD1306_Clear             0x08000D21          80      4  Code  Gb  SSD1306.o
-  _SSD1306_Command16         0x08000C99          64      4  Code  Gb  SSD1306.o
-  _SSD1306_Command8          0x08000C61          56      4  Code  Gb  SSD1306.o
-  _SSD1306_Data              0x08000CD9          72      4  Code  Gb  SSD1306.o
-  _SSD1306_DispInit          0x08002E57         132      2  Code  Gb  SSD1306.o
-  _SSD1306_Render            0x08000D71          92      4  Code  Gb  SSD1306.o
-  _SSD1306_StringXY          0x08002EDB          92      2  Code  Gb  SSD1306.o
-  _USART_ClearScreen         0x08000EDD          36      4  Code  Gb  usart.o
-  _USART_Init_USART2         0x08000E59         132      4  Code  Gb  usart.o
-  _USART_TxByte              0x08002F37          32      2  Code  Gb  usart.o
-  _USART_TxString            0x08002F57          52      2  Code  Gb  usart.o
-  _WriteBlocking             0x08002D93          94      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  _WriteNoCheck              0x08002D59          58      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  _GetAvailWriteSpace        0x0800317B          22      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  _SSD1306_CharXY            0x08000EF1         140      4  Code  Gb  SSD1306.o
+  _SSD1306_Clear             0x08000E45          80      4  Code  Gb  SSD1306.o
+  _SSD1306_Command16         0x08000DBD          64      4  Code  Gb  SSD1306.o
+  _SSD1306_Command8          0x08000D85          56      4  Code  Gb  SSD1306.o
+  _SSD1306_Data              0x08000DFD          72      4  Code  Gb  SSD1306.o
+  _SSD1306_DispInit          0x0800328F         132      2  Code  Gb  SSD1306.o
+  _SSD1306_Render            0x08000E95          92      4  Code  Gb  SSD1306.o
+  _SSD1306_StringXY          0x08003313          92      2  Code  Gb  SSD1306.o
+  _USART_ClearScreen         0x08001109          36      4  Code  Gb  usart.o
+  _USART_Init_USART2         0x08001085         132      4  Code  Gb  usart.o
+  _USART_TxByte              0x08003397          32      2  Code  Gb  usart.o
+  _USART_TxString            0x080033B7          52      2  Code  Gb  usart.o
+  _WriteBlocking             0x080031CB          94      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  _WriteNoCheck              0x08003191          58      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_X_file_bufsize
-                             0x08003197           4      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_X_file_stat   0x08002815          52      4  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_X_file_write  0x08002D39          10      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+                             0x080035F7           4      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_X_file_stat   0x08002C4D          52      4  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_X_file_write  0x08003171          10      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_isctype
-                             0x08002A65          28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08002E9D          28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_iswctype
-                             0x08002A81          28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_ascii_mbtowc  0x08002DF1          46      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08002EB9          28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_ascii_mbtowc  0x08003229          46      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_tolower
-                             0x08002E1F          14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08003257          14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_toupper
-                             0x080031AB          12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x0800360B          12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_towlower
-                             0x08002E2D          14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08003265          14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_towupper
-                             0x080031B7          12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_ascii_wctomb  0x0800319B          16      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08003617          12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_ascii_wctomb  0x080035FB          16      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_current_locale
-                             0x08002A51          20      4  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08002E89          20      4  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_float32_isinf
-                             0x08002C57          14      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x0800308F          14      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_float32_isnan
-                             0x08002C45          18      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x0800307D          18      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_float32_isnormal
-                             0x080030CF          28      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x0800352F          28      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_float32_signbit
-                             0x080030EB           4      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_init_prin     0x0800316F          24      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_pow10f        0x080011C9          72      4  Code  Gb  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_pre_padding   0x08002D09          22      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_prin_flush    0x08002CEF          26      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x0800354B           4      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_init_prin     0x080035CF          24      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_pow10f        0x08001601          72      4  Code  Gb  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_pre_padding   0x08003141          22      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_prin_flush    0x08003127          26      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_print_padding
-                             0x08003153          28      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_putc          0x08002C65         138      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_stream_write  0x08003187          16      2  Code  Lc  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_vfprintf      0x08001B11       3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x080035B3          28      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_putc          0x0800309D         138      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_stream_write  0x080035E7          16      2  Code  Lc  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_vfprintf      0x08001F49       3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_vfprintf_short_float_long
-                             0x08001B11       3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_init_copy         0x080038D7          20      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  __SEGGER_init_ctors        0x08003859          26      4  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  __SEGGER_init_done         0x08000F43                  4  Code  Gb  SEGGER_THUMB_Startup.o
-  __SEGGER_init_zero         0x080038C5          18      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  __aeabi_d2f                0x08001865          98      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_dadd               0x0800135D         456      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_f2d                0x08001821          68      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_f2ulz              0x08001769          64      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fadd               0x08001229         308      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fcmpeq             0x080016B5          30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fcmpge             0x080016D5          50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fcmpgt             0x08001709          46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fcmple             0x08001681          50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fcmplt             0x08001739          46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fdiv               0x080015ED         148      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fmul               0x08001535         182      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_fsub               0x08001525          10      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_i2f                0x080017A9          38      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_idiv               0x080018F9          64      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_idiv0              0x08001A31           6      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_idivmod            0x08001939          14      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_lmul               0x080018C9          46      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_memclr             0x08002A3D          20      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memclr4            0x08002A3D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memclr8            0x08002A3D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memcpy             0x08002A2D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memcpy4            0x08002A2D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memcpy8            0x08002A2D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memset             0x08002A3F                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memset4            0x08002A3F                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_memset8            0x08002A3F                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  __aeabi_ui2f               0x080017D1          30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_uidiv              0x08001949          56      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_uidivmod           0x08001981          16      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_ul2f               0x080017F1          44      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __aeabi_uldivmod           0x08001991         160      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  __startup_complete         0x08000F43                  4  Code  Gb  SEGGER_THUMB_Startup.o
-  _start                     0x08000F39          14      4  Code  Gb  SEGGER_THUMB_Startup.o
-  abs                        0x0800314B           8      2  Code  Wk  intops.o (libc_v6m_t_le_eabi_balanced.a)
-  bcd_To_decimal             0x08002E3B          28      2  Code  Lc  ds3231.o
-  exit                       0x08000F47           2      4  Code  Gb  SEGGER_THUMB_Startup.o
-  floorf                     0x080010A1          92      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  fmodf                      0x08000F7D         292      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  frexpf                     0x08003127          36      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  fwrite                     0x0800309B          52      2  Code  Wk  fileops.o (libc_v6m_t_le_eabi_balanced.a)
-  ldexpf                     0x080030EF          56      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  main                       0x08000A51         528      4  Code  Gb  main.o
-  memcpy                     0x08002A2D          14      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  memset                     0x08002A45                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  printf                     0x08001AE9          40      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  reset_handler              0x08003093                  2  Code  Gb  STM32G0xx_Startup.o
-  sprintf                    0x08001A39          56      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  sqrtf                      0x080010FD         204      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  strlen                     0x0800293D         108      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
-  strnlen                    0x080029A9         132      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
+                             0x08001F49       3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_init_copy         0x08003D83          20      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  __SEGGER_init_ctors        0x08003D05          26      4  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  __SEGGER_init_done         0x0800137B                  4  Code  Gb  SEGGER_THUMB_Startup.o
+  __SEGGER_init_zero         0x08003D71          18      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  __aeabi_d2f                0x08001C9D          98      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_dadd               0x08001795         456      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_f2d                0x08001C59          68      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_f2ulz              0x08001BA1          64      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fadd               0x08001661         308      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fcmpeq             0x08001AED          30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fcmpge             0x08001B0D          50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fcmpgt             0x08001B41          46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fcmple             0x08001AB9          50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fcmplt             0x08001B71          46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fdiv               0x08001A25         148      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fmul               0x0800196D         182      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_fsub               0x0800195D          10      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_i2f                0x08001BE1          38      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_idiv               0x08001D31          64      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_idiv0              0x08001E69           6      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_idivmod            0x08001D71          14      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_lmul               0x08001D01          46      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_memclr             0x08002E75          20      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memclr4            0x08002E75                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memclr8            0x08002E75                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memcpy             0x08002E65                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memcpy4            0x08002E65                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memcpy8            0x08002E65                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memset             0x08002E77                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memset4            0x08002E77                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_memset8            0x08002E77                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  __aeabi_ui2f               0x08001C09          30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_uidiv              0x08001D81          56      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_uidivmod           0x08001DB9          16      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_ul2f               0x08001C29          44      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __aeabi_uldivmod           0x08001DC9         160      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  __startup_complete         0x0800137B                  4  Code  Gb  SEGGER_THUMB_Startup.o
+  _start                     0x08001371          14      4  Code  Gb  SEGGER_THUMB_Startup.o
+  abs                        0x080035AB           8      2  Code  Wk  intops.o (libc_v6m_t_le_eabi_balanced.a)
+  bcd_To_decimal             0x08003273          28      2  Code  Lc  ds3231.o
+  exit                       0x0800137F           2      4  Code  Gb  SEGGER_THUMB_Startup.o
+  floorf                     0x080014D9          92      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  fmodf                      0x080013B5         292      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  frexpf                     0x08003587          36      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  fwrite                     0x080034FB          52      2  Code  Wk  fileops.o (libc_v6m_t_le_eabi_balanced.a)
+  ldexpf                     0x0800354F          56      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  main                       0x08000B05         640      4  Code  Gb  main.o
+  memcpy                     0x08002E65          14      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  memset                     0x08002E7D                  4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  printf                     0x08001F21          40      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  reset_handler              0x080034F3                  2  Code  Gb  STM32G0xx_Startup.o
+  sprintf                    0x08001E71          56      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  sqrtf                      0x08001535         204      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  strlen                     0x08002D75         108      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
+  strnlen                    0x08002DE1         132      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
   utiDelay                   0x08000421          56      4  Code  Gb  gpio.o
-  vfprintf                   0x08002D1F          26      2  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  vfprintf_l                 0x08001A71         120      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  vfprintf                   0x08003157          26      2  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  vfprintf_l                 0x08001EA9         120      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
 
 Function symbols by address:
 
@@ -544,172 +563,179 @@ Function symbols by address:
   0x08000421  utiDelay                           56      4  Code  Gb  gpio.o
   0x08000459  _GPIO_ClockEnable                 144      4  Code  Gb  gpio.o
   0x080004E9  _GPIO_SetPinMode                   92      4  Code  Gb  gpio.o
-  0x08000545  GPIO_InitAlternateF               156      4  Code  Gb  gpio.o
-  0x080005E1  GPIO_SetOpenDrain                  56      4  Code  Gb  gpio.o
-  0x08000619  I2C_Init                          132      4  Code  Gb  i2c.o
-  0x0800069D  I2C_ScanFirstAddr                 164      4  Code  Gb  i2c.o
-  0x08000741  I2C_Transmit                      224      4  Code  Gb  i2c.o
-  0x08000821  I2C_Writereg                      244      4  Code  Gb  i2c.o
-  0x08000915  I2C_Readreg                       316      4  Code  Gb  i2c.o
-  0x08000A51  main                              528      4  Code  Gb  main.o
-  0x08000C61  _SSD1306_Command8                  56      4  Code  Gb  SSD1306.o
-  0x08000C99  _SSD1306_Command16                 64      4  Code  Gb  SSD1306.o
-  0x08000CD9  _SSD1306_Data                      72      4  Code  Gb  SSD1306.o
-  0x08000D21  _SSD1306_Clear                     80      4  Code  Gb  SSD1306.o
-  0x08000D71  _SSD1306_Render                    92      4  Code  Gb  SSD1306.o
-  0x08000DCD  _SSD1306_CharXY                   140      4  Code  Gb  SSD1306.o
-  0x08000E59  _USART_Init_USART2                132      4  Code  Gb  usart.o
-  0x08000EDD  _USART_ClearScreen                 36      4  Code  Gb  usart.o
-  0x08000F01  MPU6050_getTempC                   56      4  Code  Gb  mpu6050.o
-  0x08000F39  _start                             14      4  Code  Gb  SEGGER_THUMB_Startup.o
-  0x08000F43  __startup_complete                         4  Code  Gb  SEGGER_THUMB_Startup.o
-  0x08000F43  __SEGGER_init_done                         4  Code  Gb  SEGGER_THUMB_Startup.o
-  0x08000F47  exit                                2      4  Code  Gb  SEGGER_THUMB_Startup.o
-  0x08000F4D  HardFault_Handler                          4  Code  Wk  STM32G0xx_Startup.o
-  0x08000F7D  fmodf                             292      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080010A1  floorf                             92      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080010FD  sqrtf                             204      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080011C9  __SEGGER_RTL_pow10f                72      4  Code  Gb  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001229  __aeabi_fadd                      308      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x0800135D  __aeabi_dadd                      456      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001525  __aeabi_fsub                       10      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001535  __aeabi_fmul                      182      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080015ED  __aeabi_fdiv                      148      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001681  __aeabi_fcmple                     50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080016B5  __aeabi_fcmpeq                     30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080016D5  __aeabi_fcmpge                     50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001709  __aeabi_fcmpgt                     46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001739  __aeabi_fcmplt                     46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001769  __aeabi_f2ulz                      64      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080017A9  __aeabi_i2f                        38      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080017D1  __aeabi_ui2f                       30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080017F1  __aeabi_ul2f                       44      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001821  __aeabi_f2d                        68      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001865  __aeabi_d2f                        98      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080018C9  __aeabi_lmul                       46      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080018F9  __aeabi_idiv                       64      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001939  __aeabi_idivmod                    14      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001949  __aeabi_uidiv                      56      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001981  __aeabi_uidivmod                   16      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001991  __aeabi_uldivmod                  160      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001A31  __aeabi_idiv0                       6      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001A39  sprintf                            56      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001A71  vfprintf_l                        120      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001AE9  printf                             40      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001B11  __SEGGER_RTL_vfprintf_short_float_long
+  0x08000545  _GPIO_PinSet                       52      4  Code  Gb  gpio.o
+  0x08000579  _GPIO_PinClear                     56      4  Code  Gb  gpio.o
+  0x080005B1  _GPIO_GetPinIState                 72      4  Code  Gb  gpio.o
+  0x080005F9  GPIO_InitAlternateF               156      4  Code  Gb  gpio.o
+  0x08000695  GPIO_SetOpenDrain                  56      4  Code  Gb  gpio.o
+  0x080006CD  I2C_Init                          132      4  Code  Gb  i2c.o
+  0x08000751  I2C_ScanFirstAddr                 164      4  Code  Gb  i2c.o
+  0x080007F5  I2C_Transmit                      224      4  Code  Gb  i2c.o
+  0x080008D5  I2C_Writereg                      244      4  Code  Gb  i2c.o
+  0x080009C9  I2C_Readreg                       316      4  Code  Gb  i2c.o
+  0x08000B05  main                              640      4  Code  Gb  main.o
+  0x08000D85  _SSD1306_Command8                  56      4  Code  Gb  SSD1306.o
+  0x08000DBD  _SSD1306_Command16                 64      4  Code  Gb  SSD1306.o
+  0x08000DFD  _SSD1306_Data                      72      4  Code  Gb  SSD1306.o
+  0x08000E45  _SSD1306_Clear                     80      4  Code  Gb  SSD1306.o
+  0x08000E95  _SSD1306_Render                    92      4  Code  Gb  SSD1306.o
+  0x08000EF1  _SSD1306_CharXY                   140      4  Code  Gb  SSD1306.o
+  0x08000F7D  Timer_EnableClock                 164      4  Code  Lc  timer.o
+  0x08001021  Timer_SetDelay_us                 100      4  Code  Gb  timer.o
+  0x08001085  _USART_Init_USART2                132      4  Code  Gb  usart.o
+  0x08001109  _USART_ClearScreen                 36      4  Code  Gb  usart.o
+  0x0800112D  MPU6050_getTempC                   56      4  Code  Gb  mpu6050.o
+  0x08001165  DHT11_Read                        524      4  Code  Gb  dht11.o
+  0x08001371  _start                             14      4  Code  Gb  SEGGER_THUMB_Startup.o
+  0x0800137B  __startup_complete                         4  Code  Gb  SEGGER_THUMB_Startup.o
+  0x0800137B  __SEGGER_init_done                         4  Code  Gb  SEGGER_THUMB_Startup.o
+  0x0800137F  exit                                2      4  Code  Gb  SEGGER_THUMB_Startup.o
+  0x08001385  HardFault_Handler                          4  Code  Wk  STM32G0xx_Startup.o
+  0x080013B5  fmodf                             292      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x080014D9  floorf                             92      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001535  sqrtf                             204      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001601  __SEGGER_RTL_pow10f                72      4  Code  Gb  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001661  __aeabi_fadd                      308      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001795  __aeabi_dadd                      456      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x0800195D  __aeabi_fsub                       10      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x0800196D  __aeabi_fmul                      182      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001A25  __aeabi_fdiv                      148      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001AB9  __aeabi_fcmple                     50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001AED  __aeabi_fcmpeq                     30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001B0D  __aeabi_fcmpge                     50      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001B41  __aeabi_fcmpgt                     46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001B71  __aeabi_fcmplt                     46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001BA1  __aeabi_f2ulz                      64      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001BE1  __aeabi_i2f                        38      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001C09  __aeabi_ui2f                       30      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001C29  __aeabi_ul2f                       44      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001C59  __aeabi_f2d                        68      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001C9D  __aeabi_d2f                        98      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001D01  __aeabi_lmul                       46      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001D31  __aeabi_idiv                       64      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001D71  __aeabi_idivmod                    14      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001D81  __aeabi_uidiv                      56      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001DB9  __aeabi_uidivmod                   16      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001DC9  __aeabi_uldivmod                  160      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001E69  __aeabi_idiv0                       6      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001E71  sprintf                            56      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001EA9  vfprintf_l                        120      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001F21  printf                             40      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08001F49  __SEGGER_RTL_vfprintf_short_float_long
                                               3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08001B11  __SEGGER_RTL_vfprintf           3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002815  __SEGGER_RTL_X_file_stat           52      4  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002849  _DoInit                            84      4  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x0800289D  SEGGER_RTT_WriteNoLock            104      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002905  SEGGER_RTT_Write                   56      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x0800293D  strlen                            108      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
-  0x080029A9  strnlen                           132      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A2D  memcpy                             14      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A2D  __aeabi_memcpy8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A2D  __aeabi_memcpy4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A2D  __aeabi_memcpy                             4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3D  __aeabi_memclr8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3D  __aeabi_memclr4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3D  __aeabi_memclr                     20      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3F  __aeabi_memset8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3F  __aeabi_memset4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A3F  __aeabi_memset                             4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A45  memset                                     4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
-  0x08002A51  __SEGGER_RTL_current_locale
+  0x08001F49  __SEGGER_RTL_vfprintf           3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08002C4D  __SEGGER_RTL_X_file_stat           52      4  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08002C81  _DoInit                            84      4  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08002CD5  SEGGER_RTT_WriteNoLock            104      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08002D3D  SEGGER_RTT_Write                   56      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08002D75  strlen                            108      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002DE1  strnlen                           132      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E65  memcpy                             14      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E65  __aeabi_memcpy8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E65  __aeabi_memcpy4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E65  __aeabi_memcpy                             4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E75  __aeabi_memclr8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E75  __aeabi_memclr4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E75  __aeabi_memclr                     20      4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E77  __aeabi_memset8                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E77  __aeabi_memset4                            4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E77  __aeabi_memset                             4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E7D  memset                                     4  Code  Wk  strasmops_arm.o (strops_v6m_t_le_eabi_balanced.a)
+  0x08002E89  __SEGGER_RTL_current_locale
                                                  20      4  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002A65  __SEGGER_RTL_ascii_isctype
+  0x08002E9D  __SEGGER_RTL_ascii_isctype
                                                  28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002A81  __SEGGER_RTL_ascii_iswctype
+  0x08002EB9  __SEGGER_RTL_ascii_iswctype
                                                  28      4  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002B21  SystemInit                          2      2  Code  Gb  system_stm32g0xx.o
-  0x08002B23  DS3231_getTime                    134      2  Code  Gb  ds3231.o
-  0x08002BA9  I2C_IsBusy                         18      2  Code  Gb  i2c.o
-  0x08002BBB  MPU6050_init                       74      2  Code  Gb  mpu6050.o
-  0x08002C05  NMI_Handler                                2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C07  SVC_Handler                                2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C09  PendSV_Handler                             2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C0B  SysTick_Handler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C0D  WWDG_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C0F  PVD_IRQHandler                             2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C11  RTC_TAMP_IRQHandler                        2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C13  FLASH_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C15  RCC_IRQHandler                             2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C17  EXTI0_1_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C19  EXTI2_3_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C1B  EXTI4_15_IRQHandler                        2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C1D  DMA1_Channel1_IRQHandler                   2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C1F  DMA1_Channel2_3_IRQHandler
+  0x08002F59  SystemInit                          2      2  Code  Gb  system_stm32g0xx.o
+  0x08002F5B  DS3231_getTime                    134      2  Code  Gb  ds3231.o
+  0x08002FE1  I2C_IsBusy                         18      2  Code  Gb  i2c.o
+  0x08002FF3  MPU6050_init                       74      2  Code  Gb  mpu6050.o
+  0x0800303D  NMI_Handler                                2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800303F  SVC_Handler                                2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003041  PendSV_Handler                             2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003043  SysTick_Handler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003045  WWDG_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003047  PVD_IRQHandler                             2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003049  RTC_TAMP_IRQHandler                        2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800304B  FLASH_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800304D  RCC_IRQHandler                             2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800304F  EXTI0_1_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003051  EXTI2_3_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003053  EXTI4_15_IRQHandler                        2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003055  DMA1_Channel1_IRQHandler                   2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003057  DMA1_Channel2_3_IRQHandler
                                                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C21  DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
+  0x08003059  DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
                                                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C23  ADC1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C25  TIM1_BRK_UP_TRG_COM_IRQHandler
+  0x0800305B  ADC1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800305D  TIM1_BRK_UP_TRG_COM_IRQHandler
                                                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C27  TIM1_CC_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C29  TIM2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C2B  TIM3_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C2D  LPTIM1_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C2F  LPTIM2_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C31  TIM14_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C33  TIM16_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C35  TIM17_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C37  I2C1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C39  I2C2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C3B  SPI1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C3D  SPI2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C3F  USART1_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C41  USART2_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C43  LPUART1_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
-  0x08002C45  __SEGGER_RTL_float32_isnan
+  0x0800305F  TIM1_CC_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003061  TIM2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003063  TIM3_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003065  LPTIM1_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003067  LPTIM2_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003069  TIM14_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800306B  TIM16_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800306D  TIM17_IRQHandler                           2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800306F  I2C1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003071  I2C2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003073  SPI1_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003075  SPI2_IRQHandler                            2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003077  USART1_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
+  0x08003079  USART2_IRQHandler                          2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800307B  LPUART1_IRQHandler                         2  Code  Wk  stm32g031xx_Vectors.o
+  0x0800307D  __SEGGER_RTL_float32_isnan
                                                  18      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002C57  __SEGGER_RTL_float32_isinf
+  0x0800308F  __SEGGER_RTL_float32_isinf
                                                  14      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002C65  __SEGGER_RTL_putc                 138      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002CEF  __SEGGER_RTL_prin_flush            26      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002D09  __SEGGER_RTL_pre_padding           22      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002D1F  vfprintf                           26      2  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002D39  __SEGGER_RTL_X_file_write          10      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002D43  _GetAvailWriteSpace                22      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002D59  _WriteNoCheck                      58      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002D93  _WriteBlocking                     94      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08002DF1  __SEGGER_RTL_ascii_mbtowc          46      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002E1F  __SEGGER_RTL_ascii_tolower
+  0x0800309D  __SEGGER_RTL_putc                 138      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003127  __SEGGER_RTL_prin_flush            26      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003141  __SEGGER_RTL_pre_padding           22      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003157  vfprintf                           26      2  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003171  __SEGGER_RTL_X_file_write          10      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x0800317B  _GetAvailWriteSpace                22      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08003191  _WriteNoCheck                      58      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x080031CB  _WriteBlocking                     94      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x08003229  __SEGGER_RTL_ascii_mbtowc          46      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  0x08003257  __SEGGER_RTL_ascii_tolower
                                                  14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002E2D  __SEGGER_RTL_ascii_towlower
+  0x08003265  __SEGGER_RTL_ascii_towlower
                                                  14      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002E3B  bcd_To_decimal                     28      2  Code  Lc  ds3231.o
-  0x08002E57  _SSD1306_DispInit                 132      2  Code  Gb  SSD1306.o
-  0x08002EDB  _SSD1306_StringXY                  92      2  Code  Gb  SSD1306.o
-  0x08002F37  _USART_TxByte                      32      2  Code  Gb  usart.o
-  0x08002F57  _USART_TxString                    52      2  Code  Gb  usart.o
-  0x08002F8B  MPU6050_getData                   116      2  Code  Gb  mpu6050.o
-  0x08002FFF  MPU6050_WhoAmI                     32      2  Code  Gb  mpu6050.o
-  0x0800301F  MPU6050_getMagnitude              116      2  Code  Gb  mpu6050.o
-  0x08003093  reset_handler                              2  Code  Gb  STM32G0xx_Startup.o
-  0x08003093  Reset_Handler                              2  Code  Gb  STM32G0xx_Startup.o
-  0x0800309B  fwrite                             52      2  Code  Wk  fileops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080030CF  __SEGGER_RTL_float32_isnormal
+  0x08003273  bcd_To_decimal                     28      2  Code  Lc  ds3231.o
+  0x0800328F  _SSD1306_DispInit                 132      2  Code  Gb  SSD1306.o
+  0x08003313  _SSD1306_StringXY                  92      2  Code  Gb  SSD1306.o
+  0x0800336F  Timer_Delay_us                     40      2  Code  Gb  timer.o
+  0x08003397  _USART_TxByte                      32      2  Code  Gb  usart.o
+  0x080033B7  _USART_TxString                    52      2  Code  Gb  usart.o
+  0x080033EB  MPU6050_getData                   116      2  Code  Gb  mpu6050.o
+  0x0800345F  MPU6050_WhoAmI                     32      2  Code  Gb  mpu6050.o
+  0x0800347F  MPU6050_getMagnitude              116      2  Code  Gb  mpu6050.o
+  0x080034F3  reset_handler                              2  Code  Gb  STM32G0xx_Startup.o
+  0x080034F3  Reset_Handler                              2  Code  Gb  STM32G0xx_Startup.o
+  0x080034FB  fwrite                             52      2  Code  Wk  fileops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x0800352F  __SEGGER_RTL_float32_isnormal
                                                  28      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080030EB  __SEGGER_RTL_float32_signbit
+  0x0800354B  __SEGGER_RTL_float32_signbit
                                                   4      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080030EF  ldexpf                             56      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08003127  frexpf                             36      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x0800314B  abs                                 8      2  Code  Wk  intops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08003153  __SEGGER_RTL_print_padding
+  0x0800354F  ldexpf                             56      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003587  frexpf                             36      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x080035AB  abs                                 8      2  Code  Wk  intops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x080035B3  __SEGGER_RTL_print_padding
                                                  28      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x0800316F  __SEGGER_RTL_init_prin             24      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08003187  __SEGGER_RTL_stream_write          16      2  Code  Lc  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08003197  __SEGGER_RTL_X_file_bufsize
+  0x080035CF  __SEGGER_RTL_init_prin             24      2  Code  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x080035E7  __SEGGER_RTL_stream_write          16      2  Code  Lc  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x080035F7  __SEGGER_RTL_X_file_bufsize
                                                   4      2  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x0800319B  __SEGGER_RTL_ascii_wctomb          16      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080031AB  __SEGGER_RTL_ascii_toupper
+  0x080035FB  __SEGGER_RTL_ascii_wctomb          16      2  Code  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  0x0800360B  __SEGGER_RTL_ascii_toupper
                                                  12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080031B7  __SEGGER_RTL_ascii_towupper
+  0x08003617  __SEGGER_RTL_ascii_towupper
                                                  12      2  Code  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003859  __SEGGER_init_ctors                26      4  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  0x080038C5  __SEGGER_init_zero                 18      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
-  0x080038D7  __SEGGER_init_copy                 20      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  0x08003D05  __SEGGER_init_ctors                26      4  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  0x08003D71  __SEGGER_init_zero                 18      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
+  0x08003D83  __SEGGER_init_copy                 20      2  Code  Wk  SEGGER_crtinit.o (SEGGER_crtinit_v6m_t_le_eabi_balanced.a)
 
 Function symbols by descending size:
 
@@ -718,7 +744,8 @@ Function symbols by descending size:
   __SEGGER_RTL_vfprintf           3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_vfprintf_short_float_long
                                   3 332      4  Code  Gb  __SEGGER_RTL_vfprintf_short_float_long.o (libc_v6m_t_le_eabi_balanced.a)
-  main                              528      4  Code  Gb  main.o
+  main                              640      4  Code  Gb  main.o
+  DHT11_Read                        524      4  Code  Gb  dht11.o
   __aeabi_dadd                      456      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   SystemCoreClockUpdate             372      4  Code  Gb  system_stm32g0xx.o
   I2C_Readreg                       316      4  Code  Gb  i2c.o
@@ -730,6 +757,7 @@ Function symbols by descending size:
   sqrtf                             204      4  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   __aeabi_fmul                      182      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   I2C_ScanFirstAddr                 164      4  Code  Gb  i2c.o
+  Timer_EnableClock                 164      4  Code  Lc  timer.o
   __aeabi_uldivmod                  160      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   GPIO_InitAlternateF               156      4  Code  Gb  gpio.o
   __aeabi_fdiv                      148      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
@@ -746,6 +774,7 @@ Function symbols by descending size:
   MPU6050_getMagnitude              116      2  Code  Gb  mpu6050.o
   strlen                            108      4  Code  Wk  strops.o (strops_v6m_t_le_eabi_balanced.a)
   SEGGER_RTT_WriteNoLock            104      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  Timer_SetDelay_us                 100      4  Code  Gb  timer.o
   __aeabi_d2f                        98      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   _WriteBlocking                     94      2  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   _GPIO_SetPinMode                   92      4  Code  Gb  gpio.o
@@ -755,6 +784,7 @@ Function symbols by descending size:
   _DoInit                            84      4  Code  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   _SSD1306_Clear                     80      4  Code  Gb  SSD1306.o
   MPU6050_init                       74      2  Code  Gb  mpu6050.o
+  _GPIO_GetPinIState                 72      4  Code  Gb  gpio.o
   _SSD1306_Data                      72      4  Code  Gb  SSD1306.o
   __SEGGER_RTL_pow10f                72      4  Code  Gb  utilops.o (libc_v6m_t_le_eabi_balanced.a)
   __aeabi_f2d                        68      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
@@ -765,11 +795,13 @@ Function symbols by descending size:
   GPIO_SetOpenDrain                  56      4  Code  Gb  gpio.o
   MPU6050_getTempC                   56      4  Code  Gb  mpu6050.o
   SEGGER_RTT_Write                   56      4  Code  Gb  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  _GPIO_PinClear                     56      4  Code  Gb  gpio.o
   _SSD1306_Command8                  56      4  Code  Gb  SSD1306.o
   __aeabi_uidiv                      56      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   ldexpf                             56      2  Code  Wk  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   sprintf                            56      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
   utiDelay                           56      4  Code  Gb  gpio.o
+  _GPIO_PinSet                       52      4  Code  Gb  gpio.o
   _USART_TxString                    52      2  Code  Gb  usart.o
   __SEGGER_RTL_X_file_stat           52      4  Code  Gb  prinops_rtt.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
   fwrite                             52      2  Code  Wk  fileops.o (libc_v6m_t_le_eabi_balanced.a)
@@ -780,6 +812,7 @@ Function symbols by descending size:
   __aeabi_fcmplt                     46      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   __aeabi_lmul                       46      4  Code  Wk  intasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   __aeabi_ul2f                       44      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
+  Timer_Delay_us                     40      2  Code  Gb  timer.o
   printf                             40      4  Code  Wk  prinops.o (libc_v6m_t_le_eabi_balanced.a)
   __aeabi_i2f                        38      4  Code  Wk  floatasmops_arm.o (libc_v6m_t_le_eabi_balanced.a)
   _USART_ClearScreen                 36      4  Code  Gb  usart.o
@@ -955,44 +988,44 @@ Read-only data symbols by name:
   Symbol name                   Address        Size  Align  Type  Bd  Object File
   -------------------------  ----------  ----------  -----  ----  --  -----------
   AHBPrescTable              0x080002CC          64      4  Cnst  Gb  system_stm32g0xx.o
-  _CharMap                   0x0800344C         480         Cnst  Lc  SSD1306.o
-  _DoInit._aInitStr          0x08003338          17         Cnst  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_aPower2f      0x08001210          24      4  Cnst  Lc  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_aSqrtData     0x08003630         384         Cnst  Lc  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  _CharMap                   0x080038D8         480         Cnst  Lc  SSD1306.o
+  _DoInit._aInitStr          0x080037C4          17         Cnst  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_aPower2f      0x08001648          24      4  Cnst  Lc  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_aSqrtData     0x08003ADC         384         Cnst  Lc  floatops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_ctype_map
-                             0x080037D8         128         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08003C84         128         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ascii_ctype_mask
-                             0x080033B3          13         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_c_locale      0x08002A9C          12      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x0800383F          13         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_c_locale      0x08002ED4          12      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_abbrev_day_names
-                             0x08003364          29         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x080037F0          29         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_abbrev_month_names
-                             0x08003381          49         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x0800380D          49         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_am_pm_indicator
-                             0x08003287           7         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x080036E7           7         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_data
-                             0x08002AC8          88      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08002F00          88      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_date_format
-                             0x08003352           9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x080037DE           9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_date_time_format
-                             0x0800328E          15         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x080036EE          15         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_day_names
-                             0x080032AF          58         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x0800373B          58         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_month_names
-                             0x08003230          87         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08003690          87         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_c_locale_time_format
-                             0x0800335B           9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x080037E7           9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_codeset_ascii
-                             0x08002AA8          32      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x08002EE0          32      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_data_empty_string
-                             0x080033B2           1         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+                             0x0800383E           1         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_data_utf8_period
-                             0x080032EB           2         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_hex_lc        0x080037C0          16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_RTL_hex_uc        0x080037B0          16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+                             0x08003777           2         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_hex_lc        0x08003C6C          16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  __SEGGER_RTL_hex_uc        0x08003C5C          16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
   __SEGGER_RTL_ipow10        0x080000B8         160      8  Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  __SEGGER_init_data__       0x080038A0        [36]      4  Cnst  Lc  [ Linker created ]
-  __SEGGER_init_table__      0x0800387C        [36]      4  Cnst  Lc  [ Linker created ]
+  __SEGGER_init_data__       0x08003D4C        [36]      4  Cnst  Lc  [ Linker created ]
+  __SEGGER_init_table__      0x08003D28        [36]      4  Cnst  Lc  [ Linker created ]
 
 Read-only data symbols by address:
 
@@ -1000,43 +1033,43 @@ Read-only data symbols by address:
   ----------  -------------------------  ----------  -----  ----  --  -----------
   0x080000B8  __SEGGER_RTL_ipow10               160      8  Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
   0x080002CC  AHBPrescTable                      64      4  Cnst  Gb  system_stm32g0xx.o
-  0x08001210  __SEGGER_RTL_aPower2f              24      4  Cnst  Lc  utilops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x08002A9C  __SEGGER_RTL_c_locale              12      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002AA8  __SEGGER_RTL_codeset_ascii
+  0x08001648  __SEGGER_RTL_aPower2f              24      4  Cnst  Lc  utilops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08002ED4  __SEGGER_RTL_c_locale              12      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
+  0x08002EE0  __SEGGER_RTL_codeset_ascii
                                                  32      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08002AC8  __SEGGER_RTL_c_locale_data
+  0x08002F00  __SEGGER_RTL_c_locale_data
                                                  88      4  Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003230  __SEGGER_RTL_c_locale_month_names
+  0x08003690  __SEGGER_RTL_c_locale_month_names
                                                  87         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003287  __SEGGER_RTL_c_locale_am_pm_indicator
+  0x080036E7  __SEGGER_RTL_c_locale_am_pm_indicator
                                                   7         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x0800328E  __SEGGER_RTL_c_locale_date_time_format
+  0x080036EE  __SEGGER_RTL_c_locale_date_time_format
                                                  15         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080032AF  __SEGGER_RTL_c_locale_day_names
+  0x0800373B  __SEGGER_RTL_c_locale_day_names
                                                  58         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080032EB  __SEGGER_RTL_data_utf8_period
+  0x08003777  __SEGGER_RTL_data_utf8_period
                                                   2         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003338  _DoInit._aInitStr                  17         Cnst  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
-  0x08003352  __SEGGER_RTL_c_locale_date_format
+  0x080037C4  _DoInit._aInitStr                  17         Cnst  Lc  SEGGER_RTT.o (prinops_rtt_v6m_t_le_eabi_balanced.a)
+  0x080037DE  __SEGGER_RTL_c_locale_date_format
                                                   9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x0800335B  __SEGGER_RTL_c_locale_time_format
+  0x080037E7  __SEGGER_RTL_c_locale_time_format
                                                   9         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003364  __SEGGER_RTL_c_locale_abbrev_day_names
+  0x080037F0  __SEGGER_RTL_c_locale_abbrev_day_names
                                                  29         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x08003381  __SEGGER_RTL_c_locale_abbrev_month_names
+  0x0800380D  __SEGGER_RTL_c_locale_abbrev_month_names
                                                  49         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080033B2  __SEGGER_RTL_data_empty_string
+  0x0800383E  __SEGGER_RTL_data_empty_string
                                                   1         Cnst  Gb  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x080033B3  __SEGGER_RTL_ascii_ctype_mask
+  0x0800383F  __SEGGER_RTL_ascii_ctype_mask
                                                  13         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x0800344C  _CharMap                          480         Cnst  Lc  SSD1306.o
-  0x08003630  __SEGGER_RTL_aSqrtData            384         Cnst  Lc  floatops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080037B0  __SEGGER_RTL_hex_uc                16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080037C0  __SEGGER_RTL_hex_lc                16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
-  0x080037D8  __SEGGER_RTL_ascii_ctype_map
+  0x080038D8  _CharMap                          480         Cnst  Lc  SSD1306.o
+  0x08003ADC  __SEGGER_RTL_aSqrtData            384         Cnst  Lc  floatops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003C5C  __SEGGER_RTL_hex_uc                16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003C6C  __SEGGER_RTL_hex_lc                16         Cnst  Gb  prinops.o (libc_v6m_t_le_eabi_balanced.a)
+  0x08003C84  __SEGGER_RTL_ascii_ctype_map
                                                 128         Cnst  Lc  mbops.o (mbops_timeops_v6m_t_le_eabi_balanced.a)
-  0x0800387C  __SEGGER_init_table__            [36]      4  Cnst  Lc  [ Linker created ]
-  0x080038A0  __SEGGER_init_data__             [36]      4  Cnst  Lc  [ Linker created ]
+  0x08003D28  __SEGGER_init_table__            [36]      4  Cnst  Lc  [ Linker created ]
+  0x08003D4C  __SEGGER_init_data__             [36]      4  Cnst  Lc  [ Linker created ]
 
 Untyped symbols by name:
 
@@ -1046,18 +1079,18 @@ Untyped symbols by name:
   __FLASH1_segment_size__    0x00010000                     ----  Gb  [ Linker created ]
   __FLASH1_segment_start__   0x08000000                     ----  Gb  [ Linker created ]
   __FLASH1_segment_used_end__
-                             0x080038EA                     ----  Gb  [ Linker created ]
+                             0x08003D96                     ----  Gb  [ Linker created ]
   __FLASH1_segment_used_size__
-                             0x000038EA                     ----  Gb  [ Linker created ]
+                             0x00003D96                     ----  Gb  [ Linker created ]
   __FLASH1_segment_used_start__
                              0x08000000                     ----  Gb  [ Linker created ]
   __FLASH_segment_end__      0x08010000                     ----  Gb  [ Linker created ]
   __FLASH_segment_size__     0x00010000                     ----  Gb  [ Linker created ]
   __FLASH_segment_start__    0x08000000                     ----  Gb  [ Linker created ]
   __FLASH_segment_used_end__
-                             0x080038EA                     ----  Gb  [ Linker created ]
+                             0x08003D96                     ----  Gb  [ Linker created ]
   __FLASH_segment_used_size__
-                             0x000038EA                     ----  Gb  [ Linker created ]
+                             0x00003D96                     ----  Gb  [ Linker created ]
   __FLASH_segment_used_start__
                              0x08000000                     ----  Gb  [ Linker created ]
   __HEAPSIZE__               0x00000400                     ----  Gb  [ Linker created ]
@@ -1078,8 +1111,8 @@ Untyped symbols by name:
                              0x20000000                     ----  Gb  [ Linker created ]
   __STACKSIZE_PROCESS__      0x00000000                     ----  Gb  [ Linker created ]
   __STACKSIZE__              0x00000800                     ----  Gb  [ Linker created ]
-  __ctors_end__              0x080033C4                     ----  Gb  [ Linker created ]
-  __ctors_start__            0x080033C0                     ----  Gb  [ Linker created ]
+  __ctors_end__              0x08003850                     ----  Gb  [ Linker created ]
+  __ctors_start__            0x0800384C                     ----  Gb  [ Linker created ]
   __stack_end__              0x20002000                     ----  Gb  [ Linker created ]
   __thread_pointer$          0x00000000                     ----  Gb  [ Linker created ]
   _vectors                   0x08000000       [184]    256  Code  Gb  stm32g031xx_Vectors.o
@@ -1098,9 +1131,9 @@ Untyped symbols by address:
   0x00002000  __RAM1_segment_used_size__
                                                             ----  Gb  [ Linker created ]
   0x00002000  __RAM1_segment_size__                         ----  Gb  [ Linker created ]
-  0x000038EA  __FLASH_segment_used_size__
+  0x00003D96  __FLASH_segment_used_size__
                                                             ----  Gb  [ Linker created ]
-  0x000038EA  __FLASH1_segment_used_size__
+  0x00003D96  __FLASH1_segment_used_size__
                                                             ----  Gb  [ Linker created ]
   0x00010000  __FLASH_segment_size__                        ----  Gb  [ Linker created ]
   0x00010000  __FLASH1_segment_size__                       ----  Gb  [ Linker created ]
@@ -1112,11 +1145,11 @@ Untyped symbols by address:
                                                             ----  Gb  [ Linker created ]
   0x08000000  __FLASH1_segment_start__                      ----  Gb  [ Linker created ]
   0x080000B8  _vectors_end                             256  Code  Lc  stm32g031xx_Vectors.o
-  0x080033C0  __ctors_start__                               ----  Gb  [ Linker created ]
-  0x080033C4  __ctors_end__                                 ----  Gb  [ Linker created ]
-  0x080038EA  __FLASH_segment_used_end__
+  0x0800384C  __ctors_start__                               ----  Gb  [ Linker created ]
+  0x08003850  __ctors_end__                                 ----  Gb  [ Linker created ]
+  0x08003D96  __FLASH_segment_used_end__
                                                             ----  Gb  [ Linker created ]
-  0x080038EA  __FLASH1_segment_used_end__
+  0x08003D96  __FLASH1_segment_used_end__
                                                             ----  Gb  [ Linker created ]
   0x08010000  __FLASH_segment_end__                         ----  Gb  [ Linker created ]
   0x08010000  __FLASH1_segment_end__                        ----  Gb  [ Linker created ]
@@ -1141,15 +1174,15 @@ Untyped symbols by address:
 
 Memory breakdown:
 
-   12 432 bytes read-only  code    + 
-    2 134 bytes read-only  data    =  14 566 bytes read-only (total)
+   13 552 bytes read-only  code    + 
+    2 210 bytes read-only  data    =  15 762 bytes read-only (total)
     4 340 bytes read-write data
 
 Region summary:
 
   Name        Range                     Size                 Used               Unused       Alignment Loss
   ----------  -----------------  -----------  -------------------  -------------------  -------------------
-  FLASH       08000000-0800ffff       65 536       14 570  22.23%       50 966  77.77%            0   0.00%
+  FLASH       08000000-0800ffff       65 536       15 766  24.06%       49 770  75.94%            0   0.00%
   RAM         20000000-20001fff        8 192        4 340  52.98%        3 852  47.02%            0   0.00%
 
 Link complete: 0 errors, 0 warnings, 0 remarks
