@@ -124,9 +124,7 @@ uint8_t DHT11_Read(GPIO_TypeDef* port, int pin, DHT11_Data* data)
     // STEP 5: Verify the checksum
     // DHT11 sends byte4 as a checksum = byte0+byte1+byte2+byte3
     // if they dont match the data is corrupted, return 0
-    // debug print raw bytes before checksum
-    // remove this after debugging
-    printf("B0:%d B1:%d B2:%d B3:%d B4:%d\r\n", bytes[0], bytes[1], bytes[2], bytes[3], bytes[4]);
+   
     if(bytes[4] != (uint8_t)(bytes[0] + bytes[1] + bytes[2] + bytes[3]))
     {
         return 0;  // checksum failed, data is bad, throw it away

@@ -125,7 +125,7 @@ int main(void)
         prevMagnitude = magnitude;
        
         sprintf(stepsStr,"Steps: %lu",step_count);
-        sprintf(tempStr,"Temp :%.2fC",temp);
+        sprintf(tempStr,"Temp :%dC", dht.temperature);
         
         _SSD1306_StringXY(0,2,stepsStr);
         _SSD1306_StringXY(0,4,tempStr);
@@ -136,9 +136,7 @@ int main(void)
         if(dht_counter >= 20)
         {
             dht_counter = 0;
-            __disable_irq();
             uint8_t result = DHT11_Read(GPIOA, 8, &dht);
-            __enable_irq();
             printf("DHT result: %d Hum: %d Temp: %d\r\n", result, dht.humidity, dht.temperature);
         }
         sprintf(humStr, "Hum: %d%%", dht.humidity);
