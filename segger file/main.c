@@ -6,11 +6,21 @@
 #include "SSD1306.h"
 #include <stdio.h>
 #include "mpu6050.h"
+#define stepThreshold  1.3f              // magnitude muse exceed this to count a step
+#define min_reads_between 5              //each loop iteration is 1 read since delay is 100ms so each loop takes 100ms 
+                                         //so read 1=0ms read 2 =200ms and so on 3 reads * 100ms = 300ms minimum between steps
 int main(void)
 {   
     //buffer for the timer
-    char timeStr [10]={0};
+    char timeStr [20]={0};
+    uint32_t step_count = 0;             //variable for the steps counted
+    float prevMagnitude = 0.0f;          //variable to detect the moment it crosses from below to above of 1.2 ex prev =0.9 current = 0.9 then
+                                         //that will be below threshold so no step, but prev =0.9 current 1.35 then count step now prev=1.35 and so on
+    uint32_t reads_since_last_step = 0;  //counts how many loops have passed since last step and will only count as step if there is 300ms
+                                         //between steps,300ms because it prevents double counting one step,also filters out random arm movements
 
+    char stepsStr[20] = {0};
+    char tempStr[20] = {0};
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
     _GPIO_ClockEnable(GPIOB);
@@ -67,22 +77,22 @@ int main(void)
     MPU6050_init(I2C1);                     //initialized the mpu6050 sensor
     uint8_t whoamI = MPU6050_WhoAmI(I2C1);  //verifies the device is connected and responding to the i2c
     printf("WhoAmI Addy = 0x%02X\r\n",whoamI);
+    
+    //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
+    MPU6050_Data mpu_data;
     while (1)
     {
         //will keep reading the time
         DS3231_getTime(I2C1,&myTime);
         
-        sprintf(timeStr,"%02d:%02d:%02d\r\n",myTime.hours,myTime.minutes,myTime.seconds);
+        sprintf(timeStr,"Time: %02d:%02d:%02d",myTime.hours,myTime.minutes,myTime.seconds);
         //clears the entire onled Display buffer
         //this makes sure the old time to not be visible behind the new time
         _SSD1306_Clear();
         _SSD1306_StringXY(0,0,timeStr);
-        _SSD1306_Render();
-
+       
         printf("Time now : %s\r\n",timeStr);
         
-        //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
-        MPU6050_Data mpu_data;
         MPU6050_getData(I2C1, &mpu_data);
         float magnitude = MPU6050_getMagnitude(&mpu_data);
         float temp =MPU6050_getTempC(&mpu_data);
@@ -90,7 +100,27 @@ int main(void)
         printf("AX:%6d AY:%6d AZ:%6d\r\n",mpu_data.accel_x,mpu_data.accel_y,mpu_data.accel_z);
         printf("MAG :%.3f Temp :%.2fC\r\n",magnitude,temp);
         
-        utiDelay(1000); //1000ms delay to only read and print once per second instead of thousand of times per second 
+        // utiDelay(1000); //1000ms delay to only read and print once per second instead of thousand of times per second 
+         
+        reads_since_last_step++;            //increments counter every read 3 is the goal
+        //step detection rules : 1. magnitude must cross above the threshold 2. enough time has passed since last step
+        if(magnitude > stepThreshold && prevMagnitude <= stepThreshold && reads_since_last_step >= min_reads_between)
+        {
+            step_count++;
+            reads_since_last_step = 0; //resets the timer of the reads
+            printf("Step! Total = %lu\r\n",step_count);
+        }
+        //saves the current magnitude for the next iteration 
+        prevMagnitude = magnitude;
+       
+        sprintf(stepsStr,"Steps: %lu",step_count);
+        sprintf(tempStr,"Temp :%.2fC",temp);
+        
+        _SSD1306_StringXY(0,2,stepsStr);
+        _SSD1306_StringXY(0,4,tempStr);
+        _SSD1306_Render();
+
+        utiDelay(100);
 
 
     }
