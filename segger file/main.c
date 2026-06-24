@@ -14,10 +14,12 @@
 #define min_reads_between 5              //each loop iteration is 1 read since delay is 100ms so each loop takes 100ms 
 #define BUTTON_CONFIRM_READS 3           //will needs 3 consecutive 100ms loops reading high = ~300ms held high   
                                          //so read 1=0ms read 2 =200ms and so on 3 reads * 100ms = 300ms minimum between steps
+ #define STEP_GOAL 5                    
+
 uint8_t buttonHighCount = 0;
 uint8_t buttonHandled = 0;
-
-volatile uint32_t step_count = 0;                //variable for the steps counted
+uint8_t goalAlertSounded = 0;             //stops the buzzer from blaring every single loop
+volatile uint32_t step_count = 0;          //variable for the steps counted
 
 float strideLength = 0.75f;                      //meters, rough average,avg stride length of adult walking is about 0.7-0.8m I will use 0.75 (am special)
 
@@ -57,7 +59,10 @@ int main(void)
     /*The EXTI Part*/
     _GPIO_SetPinMode(GPIOB,4,_GPIO_PinMode_Input);
     GPIO_SetPull(GPIOB, 4, 2);                    // 2 = pull-down
-
+   
+    /*buzzer pin as output*/
+    _GPIO_SetPinMode(GPIOB, 8, _GPIO_PinMode_Output); 
+   
     // init USART2 for debug output to terminal
     _USART_Init_USART2(SystemCoreClock, 38400);
 
@@ -194,6 +199,14 @@ int main(void)
             buttonHandled = 1;
             printf("Button reset confirmed\r\n");
         }
+        if(step_count >= STEP_GOAL && !goalAlertSounded)
+        {
+            _GPIO_PinSet(GPIOB,8);          //buzzer on
+            utiDelay(2000);                  //buzz for 2 seconds
+            _GPIO_PinClear(GPIOB,8);        //buzzer off
+            goalAlertSounded = 1;           //so it doesn't keep re-triggeromg every loop after goal reached
+        }
+
   }
 }
 
