@@ -330,7 +330,6 @@ void _SSD1306_Clear (void)
   for (int i = 0; i < 8; ++i)
     _DispDirty [i] = 1;
 
-  _SSD1306_Render ();
 }
 #endif
 

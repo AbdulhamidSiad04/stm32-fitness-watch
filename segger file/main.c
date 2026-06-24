@@ -12,13 +12,16 @@
 
 #define stepThreshold  1.3f              // magnitude muse exceed this to count a step
 #define min_reads_between 5              //each loop iteration is 1 read since delay is 100ms so each loop takes 100ms 
+#define BUTTON_CONFIRM_READS 3           //will needs 3 consecutive 100ms loops reading high = ~300ms held high   
                                          //so read 1=0ms read 2 =200ms and so on 3 reads * 100ms = 300ms minimum between steps
+uint8_t buttonHighCount = 0;
+uint8_t buttonHandled = 0;
 
+volatile uint32_t step_count = 0;              //variable for the steps counted
 int main(void)
 {   
     //buffer for the timer
     char timeStr [20]={0};
-    uint32_t step_count = 0;             //variable for the steps counted
     float prevMagnitude = 0.0f;          //variable to detect the moment it crosses from below to above of 1.2 ex prev =0.9 current = 0.9 then
                                          //that will be below threshold so no step, but prev =0.9 current 1.35 then count step now prev=1.35 and so on
     uint32_t reads_since_last_step = 0;  //counts how many loops have passed since last step and will only count as step if there is 300ms
@@ -34,10 +37,27 @@ int main(void)
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
     _GPIO_ClockEnable(GPIOB);
+     FLASH->ACR |= FLASH_ACR_PRFTEN_Msk;     //Enable instruction prefetch  
+     FLASH->ACR |= FLASH_ACR_LATENCY_Msk;    //One wait state is used to read a word in the NVM.
 
     // sets system clock to 64MHz
     _CLOCK_PLL_To_64();
+   
+    SysTick_Config(SystemCoreClock / 1000);       //Makes systick to tick at 1[ms]
+    
+    /*The EXTI Part*/
+    _GPIO_SetPinMode(GPIOB,4,_GPIO_PinMode_Input);
+    GPIO_SetPull(GPIOB, 4, 2);                    // 2 = pull-down
 
+    EXTI->EXTICR[1] &= ~EXTI_EXTICR2_EXTI4;       //Clears EXTI4 settings
+    EXTI->EXTICR[1] |= EXTI_EXTICR2_EXTI4_0;      //select Port B for EXTI line 4
+
+    EXTI ->FTSR1 &= ~EXTI_FTSR1_FT4;              //Disables the Falling trigger just incase by default they are dsiabled anyways
+    EXTI ->RTSR1 |= EXTI_RTSR1_RT4;               //Enables Rising trigger by writing 1 to pin 4
+
+    EXTI-> IMR1 |= EXTI_IMR1_IM4;                 //Enables interrupt -> 1: wakeup with interrupt umasked
+    
+    NVIC_EnableIRQ(EXTI4_15_IRQn); 
     // init USART2 for debug output to terminal
     _USART_Init_USART2(SystemCoreClock, 38400);
 
@@ -62,7 +82,6 @@ int main(void)
     // scans all 127 addresses and print any that respond
     I2C_ScanFirstAddr(I2C1);
     _USART_TxString(USART2, "\r\nScan complete\r\n");
-    
     //Creates an instance of the DS3231_Time struct to hold the time
     DS3231_Time myTime;
 
@@ -129,7 +148,13 @@ int main(void)
         
         _SSD1306_StringXY(0,2,stepsStr);
         _SSD1306_StringXY(0,4,tempStr);
-
+         printf("MAG:%.3f PREV:%.3f READS:%lu STEPS:%lu\r\n", magnitude, prevMagnitude, reads_since_last_step, step_count);
+        static uint32_t last_seen_steps = 0;
+        if(step_count != last_seen_steps)
+          {
+              printf("STEP_COUNT CHANGED: %lu -> %lu\r\n", last_seen_steps, step_count);
+              last_seen_steps = step_count;
+          }
         // DHT11 cant be read faster than once every 2 seconds
         // so will count 20 loops of 100ms each = 2 seconds
         dht_counter++;
@@ -144,6 +169,46 @@ int main(void)
         _SSD1306_Render();
         utiDelay(100);
 
+        if(_GPIO_GetPinIState(GPIOB, 4))   // use whatever your gpio.h function is for reading a pin state, check the name in gpio.h
+        {
+            buttonHighCount++;
+        }
+        else
+        {
+            buttonHighCount = 0;
+            buttonHandled = 0;
+        }
 
+        if(buttonHighCount >= BUTTON_CONFIRM_READS && !buttonHandled)
+        {
+            step_count = 0;
+            buttonHandled = 1;
+            printf("Button reset confirmed\r\n");
+        }
+  }
+}
+
+/********************************************************************
+  Functions
+********************************************************************/
+
+/********************************************************************
+  ISRs
+********************************************************************/
+void SysTick_Handler(void)
+{
+    // this runs every 1[ms]
+}
+
+void EXTI4_15_IRQHandler(void)
+{
+    if(EXTI->RPR1 & EXTI_RPR1_RPIF4)
+    {
+        //Rising edge detected
+        EXTI->RPR1 &= ~EXTI_RPR1_RPIF4;             // Clear pending flag
+        step_count = 0;
     }
+   
+    NVIC_ClearPendingIRQ(EXTI4_15_IRQn);            //Clears IRQ 
+    NVIC_DisableIRQ(EXTI4_15_IRQn);
 }

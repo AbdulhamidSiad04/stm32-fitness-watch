@@ -57,13 +57,16 @@
   <Watches active="0" update="Never"/>
  </Watch4>
  <Files>
-  <SessionOpenFile windowGroup="DockEditLeft" x="23" y="17" useTextEdit="1" path="main.c" left="0" selected="1" top="54" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="27" y="49" useTextEdit="1" path="../Lib/gpio.c" left="0" top="27" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="33" y="262" useTextEdit="1" path="../Lib/gpio.c" left="0" top="241" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="59" y="52" useTextEdit="1" path="../Lib/gpio.h" left="0" top="15" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="13" y="14" useTextEdit="1" path="../Lib/i2c.c" left="0" top="0" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="8" y="646" useTextEdit="1" path="STM32G0xx/Device/Include/stm32g031xx.h" left="0" top="639" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../Lib/SSD1306.h" left="0" top="0" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="13" y="25" useTextEdit="1" path="../Lib/ds3231.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="3" y="573" useTextEdit="1" path="../Lib/SSD1306.c" left="0" top="572" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="38" y="100" useTextEdit="1" path="../Lib/ds3231.c" left="0" top="85" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="44" y="126" useTextEdit="1" path="../Lib/dht11.c" left="0" top="108" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="17" useTextEdit="1" path="main.c" left="0" selected="1" top="0" codecName="Default"/>
  </Files>
  <EMStudioWindow activeProject="fitness watch project" fileDialogDefaultFilter="*.c" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="" debugSearchPath="" autoConnectCapabilities="3199"/>
 </session>

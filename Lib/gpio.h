@@ -51,6 +51,7 @@ void _GPIO_ClockEnable (GPIO_TypeDef * pPort);
 int GPIO_InitAlternateF(GPIO_TypeDef * pPort, unsigned int PinNumber,unsigned int FunctionNumber);
 int utiDelayRx(USART_TypeDef *pUSART,int ms);
 void GPIO_SetOpenDrain(GPIO_TypeDef* pPort, int PinNumber);
+void GPIO_SetPull(GPIO_TypeDef* pPort, int PinNumber, int pull);
 //Function to be able to reuse any time delay given
 //fucntion creation
 // void Delay(void){

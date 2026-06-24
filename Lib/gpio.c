@@ -256,6 +256,24 @@ void GPIO_SetOpenDrain(GPIO_TypeDef* pPort, int PinNumber)
     pPort->OTYPER |= (1 << PinNumber);
 }
 
+/// @brief Sets internal pull-up or pull-down resistor on a GPIO pin
+/// @param pPort  : the GPIO port ex GPIOA, GPIOB
+/// @param PinNumber : the pin number 0-15
+/// @param pull : 0 = no pull, 1 = pull-up, 2 = pull-down
+void GPIO_SetPull(GPIO_TypeDef* pPort, int PinNumber, int pull)
+{
+    if(!pPort || PinNumber < 0 || PinNumber > 15)
+    {
+        printf("Out of Range Value");
+        return;
+    }
+    // PUPDR register: 2 bits per pin, same pattern as MODER
+    // 00 = no pull, 01 = pull-up, 10 = pull-down
+    pPort->PUPDR &= ~(0b11 << (2 * PinNumber));   // clear the 2 bits for this pin
+    pPort->PUPDR |= (pull << (2 * PinNumber));    // write the new pull setting
+
+}
+
 
 
 /*************** GPIO REGISTER CHEATSHEET ****************
