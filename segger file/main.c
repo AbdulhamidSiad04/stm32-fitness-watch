@@ -17,7 +17,10 @@
 uint8_t buttonHighCount = 0;
 uint8_t buttonHandled = 0;
 
-volatile uint32_t step_count = 0;              //variable for the steps counted
+volatile uint32_t step_count = 0;                //variable for the steps counted
+
+float strideLength = 0.75f;                      //meters, rough average,avg stride length of adult walking is about 0.7-0.8m I will use 0.75 (am special)
+
 int main(void)
 {   
     //buffer for the timer
@@ -26,9 +29,15 @@ int main(void)
                                          //that will be below threshold so no step, but prev =0.9 current 1.35 then count step now prev=1.35 and so on
     uint32_t reads_since_last_step = 0;  //counts how many loops have passed since last step and will only count as step if there is 300ms
                                          //between steps,300ms because it prevents double counting one step,also filters out random arm movements
+    float distanceMeters =0.0f; 
+    float caloriesBurned = 0.0f;
 
     char stepsStr[20] = {0};
     char tempStr[20] = {0};
+
+    
+    char distStr[20] = {0};
+    char calStr[20] = {0};
    
     DHT11_Data dht = {0};
     char humStr[20] = {0};
@@ -49,15 +58,6 @@ int main(void)
     _GPIO_SetPinMode(GPIOB,4,_GPIO_PinMode_Input);
     GPIO_SetPull(GPIOB, 4, 2);                    // 2 = pull-down
 
-    EXTI->EXTICR[1] &= ~EXTI_EXTICR2_EXTI4;       //Clears EXTI4 settings
-    EXTI->EXTICR[1] |= EXTI_EXTICR2_EXTI4_0;      //select Port B for EXTI line 4
-
-    EXTI ->FTSR1 &= ~EXTI_FTSR1_FT4;              //Disables the Falling trigger just incase by default they are dsiabled anyways
-    EXTI ->RTSR1 |= EXTI_RTSR1_RT4;               //Enables Rising trigger by writing 1 to pin 4
-
-    EXTI-> IMR1 |= EXTI_IMR1_IM4;                 //Enables interrupt -> 1: wakeup with interrupt umasked
-    
-    NVIC_EnableIRQ(EXTI4_15_IRQn); 
     // init USART2 for debug output to terminal
     _USART_Init_USART2(SystemCoreClock, 38400);
 
@@ -146,8 +146,8 @@ int main(void)
         sprintf(stepsStr,"Steps: %lu",step_count);
         sprintf(tempStr,"Temp :%dC", dht.temperature);
         
-        _SSD1306_StringXY(0,2,stepsStr);
-        _SSD1306_StringXY(0,4,tempStr);
+        _SSD1306_StringXY(0,1,stepsStr);
+        _SSD1306_StringXY(0,2,tempStr);
          printf("MAG:%.3f PREV:%.3f READS:%lu STEPS:%lu\r\n", magnitude, prevMagnitude, reads_since_last_step, step_count);
         static uint32_t last_seen_steps = 0;
         if(step_count != last_seen_steps)
@@ -165,7 +165,16 @@ int main(void)
             printf("DHT result: %d Hum: %d Temp: %d\r\n", result, dht.humidity, dht.temperature);
         }
         sprintf(humStr, "Hum: %d%%", dht.humidity);
-        _SSD1306_StringXY(0, 6, humStr);
+        _SSD1306_StringXY(0, 3, humStr);
+
+        distanceMeters = step_count * strideLength;
+        caloriesBurned = step_count * 0.04f;       //calories are always estimate even fitbit are guessing,common contant used is 0.04kcal per step for an avg adult walking pace.
+
+        sprintf(distStr, "Distance: %.1fm", distanceMeters);
+        sprintf(calStr, "Calories: %.1f", caloriesBurned);
+        _SSD1306_StringXY(0, 4, distStr);   // pick free row, you're using 0,2,4,6 already
+        _SSD1306_StringXY(0, 5, calStr);
+        
         _SSD1306_Render();
         utiDelay(100);
 
@@ -200,15 +209,5 @@ void SysTick_Handler(void)
     // this runs every 1[ms]
 }
 
-void EXTI4_15_IRQHandler(void)
-{
-    if(EXTI->RPR1 & EXTI_RPR1_RPIF4)
-    {
-        //Rising edge detected
-        EXTI->RPR1 &= ~EXTI_RPR1_RPIF4;             // Clear pending flag
-        step_count = 0;
-    }
-   
-    NVIC_ClearPendingIRQ(EXTI4_15_IRQn);            //Clears IRQ 
-    NVIC_DisableIRQ(EXTI4_15_IRQn);
-}
+
+
