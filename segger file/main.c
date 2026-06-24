@@ -169,7 +169,7 @@ int main(void)
         _SSD1306_Render();
         utiDelay(100);
 
-        if(_GPIO_GetPinIState(GPIOB, 4))   // use whatever your gpio.h function is for reading a pin state, check the name in gpio.h
+        if(_GPIO_GetPinIState(GPIOB, 4))  
         {
             buttonHighCount++;
         }
