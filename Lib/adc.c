@@ -3,7 +3,7 @@
 // Author : Abdulhamid Siad
 // FILE: adc.c
 //
-
+#include <stdio.h>
 #include "adc.h"
 #include "gpio.h"
 
@@ -36,18 +36,15 @@ void ADC_Init_DMA(void)
     // then enables the ADC, then waits for ADRDY to actually come up
     // using the ADC before this flag is set gives garbage readings
     ADC1->ISR = ADC_ISR_ADRDY;
+    ADC1->CHSELR = 0b00000001;
+    ADC1->CFGR1 |= ADC_CFGR1_CONT;
+
+    ADC1->ISR = ADC_ISR_ADRDY;
     ADC1->CR |= ADC_CR_ADEN;
     while (!(ADC1->ISR & ADC_ISR_ADRDY)) { ;;; }
 
-    // selects channel 0, it's a bitmask, channel number = bit position
-    ADC1->CHSELR = 0b00000001;
-
-    // turns on continuous conversion mode, keeps converting forever instead of stopping after one read
-    ADC1->CFGR1 |= ADC_CFGR1_CONT;
-
-    // turns on the ADC's DMA-enable bit, makes it push results out to DMA automatically
-    ADC1->CFGR1 |= ADC_CFGR1_DMAEN;
-
+    ADC1->CFGR1 |= ADC_CFGR1_DMAEN;   
+    ADC1->CFGR1 |= ADC_CFGR1_DMACFG;
     // sets up the DMA channel: source = ADC's data register, destination = adcBuffer
     DMA1_Channel1->CPAR = (uint32_t)&ADC1->DR;
     DMA1_Channel1->CMAR = (uint32_t)&adcBuffer;
@@ -60,7 +57,7 @@ void ADC_Init_DMA(void)
     DMA1_Channel1->CCR |= (0b01 << 8);    // PSIZE 16-bit
     DMA1_Channel1->CCR |= (0b01 << 10);   // MSIZE 16-bit
 
-    DMAMUX1_Channel0->CCR=5;    // ADC request line = 5 per Table 52, DMAMUX channel 0 maps to DMA1 Channel1
+    DMAMUX1_Channel0->CCR = 5;   // ADC request line = 5 per Table 52, DMAMUX channel 0 maps to DMA1 Channel1
 
     // enables the DMA channel, separate from the ADC's own enable bit
     DMA1_Channel1->CCR |= DMA_CCR_EN;

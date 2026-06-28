@@ -16,4 +16,4 @@ Output/Debug/Obj/fitness\ watch\ project/main.o: \
   ..\Lib\clock.h ..\Lib\usart.h ..\Lib\i2c.h ..\Lib\ds3231.h \
   ..\Lib\SSD1306.h \
   C:\Program\ Files\SEGGER\SEGGER\ Embedded\ Studio\ 8.24\include\stdio.h \
-  ..\Lib\mpu6050.h ..\Lib\dht11.h ..\Lib\timer.h
+  ..\Lib\mpu6050.h ..\Lib\dht11.h ..\Lib\timer.h ..\Lib\adc.h

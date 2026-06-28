@@ -12,5 +12,5 @@
 #include <stdint.h>
 #include "stm32g031xx.h"
 
-void _ADC_Init (void);
-uint16_t _ADC_Sample (int chan);
+void ADC_Init_DMA(void);
+uint16_t ADC_GetLatest(void);

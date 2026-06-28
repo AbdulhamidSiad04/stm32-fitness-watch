@@ -8,13 +8,14 @@
 #include "mpu6050.h"
 #include "dht11.h"
 #include "timer.h"
+#include"adc.h"
 
 
 #define stepThreshold  1.3f              // magnitude muse exceed this to count a step
 #define min_reads_between 5              //each loop iteration is 1 read since delay is 100ms so each loop takes 100ms 
 #define BUTTON_CONFIRM_READS 3           //will needs 3 consecutive 100ms loops reading high = ~300ms held high   
                                          //so read 1=0ms read 2 =200ms and so on 3 reads * 100ms = 300ms minimum between steps
- #define STEP_GOAL 5                    
+//  #define STEP_GOAL 5                    
 
 uint8_t buttonHighCount = 0;
 uint8_t buttonHandled = 0;
@@ -24,7 +25,7 @@ volatile uint32_t step_count = 0;          //variable for the steps counted
 float strideLength = 0.75f;                      //meters, rough average,avg stride length of adult walking is about 0.7-0.8m I will use 0.75 (am special)
 
 int main(void)
-{   
+ {   
     //buffer for the timer
     char timeStr [20]={0};
     float prevMagnitude = 0.0f;          //variable to detect the moment it crosses from below to above of 1.2 ex prev =0.9 current = 0.9 then
@@ -44,6 +45,7 @@ int main(void)
     DHT11_Data dht = {0};
     char humStr[20] = {0};
     uint32_t dht_counter = 0;
+    char goalStr[20] = {0};
 
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
@@ -115,8 +117,13 @@ int main(void)
     //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
     MPU6050_Data mpu_data;
     Timer_SetDelay_us(TIM3);  // sets TIM3 to 1MHz free running
+
+    ADC_Init_DMA();
     while (1)
     {
+
+        uint16_t potRaw = ADC_GetLatest();              // 0 to 4095
+        uint32_t stepGoal = 10 + (potRaw * 9900) / 4095;   // range: 100 to 10000
         //will keep reading the time
         DS3231_getTime(I2C1,&myTime);
         
@@ -177,9 +184,11 @@ int main(void)
 
         sprintf(distStr, "Distance: %.1fm", distanceMeters);
         sprintf(calStr, "Calories: %.1f", caloriesBurned);
-        _SSD1306_StringXY(0, 4, distStr);   // pick free row, you're using 0,2,4,6 already
+        _SSD1306_StringXY(0, 4, distStr);  
         _SSD1306_StringXY(0, 5, calStr);
-        
+       
+        sprintf(goalStr, "Goal: %lu", stepGoal);
+        _SSD1306_StringXY(0, 6, goalStr);   
         _SSD1306_Render();
         utiDelay(100);
 
@@ -199,7 +208,7 @@ int main(void)
             buttonHandled = 1;
             printf("Button reset confirmed\r\n");
         }
-        if(step_count >= STEP_GOAL && !goalAlertSounded)
+        if(step_count >= stepGoal && !goalAlertSounded)
         {
             _GPIO_PinSet(GPIOB,8);          //buzzer on
             utiDelay(2000);                  //buzz for 2 seconds
