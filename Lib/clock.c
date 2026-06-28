@@ -13,7 +13,6 @@ void _CLOCK_PLL_To_64(void)
   GPIOB->OSPEEDR |= GPIO_OSPEEDR_OSPEED8_1; /*Set to high speed*/
   GPIOC->OSPEEDR &= ~GPIO_OSPEEDR_OSPEED8;  /*Clear speed settings*/
   GPIOC->OSPEEDR |= GPIO_OSPEEDR_OSPEED8_1; /*Set to high speed*/
-
   /*Adjust flash latency*/
   FLASH->ACR &= ~FLASH_ACR_LATENCY;
   FLASH->ACR |= FLASH_ACR_LATENCY_2;

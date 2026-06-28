@@ -10,6 +10,7 @@
 ///////////////////////////////////////////////////////////////////////
 
 #include <stdint.h>
+#include "stm32g031xx.h"
 
 void _ADC_Init (void);
 uint16_t _ADC_Sample (int chan);
