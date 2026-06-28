@@ -41,6 +41,53 @@ unique address and everything shows up cleanly on the scanner.
 
 ![Final Addresses](Screenshots/all_addresses_show.png) 
 
+## Issue 3: Button reset triggering randomly during movement (false EXTI interrupts)
+
+I wired a button to PB4 using an EXTI interrupt that triggers on the rising edge to reset the step counter. It worked fine when the board was sitting still, but the moment I started walking with it, step_count would randomly drop to 0 then backs up to 1 , and it kept of doing that even though I never touched the button.
+
+I checked the wiring first. DMM showed a clean 0V at rest and 3.3V when pressed, so the connection itself was fine. My next guess was electrical noise getting picked up on the PB4 wire, probably from the I2C lines or the MPU6050 sitting right next to it, since the false resets seemed to happen mostly during movement.
+
+I bumped the debounce capacitor from 97nF to 10µF thinking a bigger cap would filter it out. It made zero difference, still firing constantly. That ruled out simple capacitive coupling.
+
+The real fix was adding a print inside the interrupt(even though I'm not supposed to do it) that read the raw GPIO pin state the instant it fired:
+
+```c
+printf("exti fired at %lu, PB4=%lu\r\n", msTimer, (GPIOB->IDR >> 4) & 1);
+```
+
+Almost every time it fired, PB4 read back as 0, even though the interrupt had genuinely triggered. EXTI is edge triggered hardware, so it catches a transition instantly, even one that only lasts a fraction of a microsecond. By the time my code ran inside the interrupt to check the pin, the glitch had already decayed back to low. That's also why the multimeter never caught anything, it's way too slow to register something that brief.
+
+So the root cause was short electrical glitches landing on PB4, likely tied to the I2C bus activity happening every loop, tripping the edge detector even though the line is clean almost all the time.
+
+The fix was to drop the interrupt entirely and poll the pin instead. Every loop I check the pin state and require it to read high for 3 loops in a row, roughly half a second, before I trust it as a real press:
+
+```c
+if(GPIO_GetIState(GPIOB, 4))
+{
+    buttonHighCount++;
+}
+else
+{
+    buttonHighCount = 0;
+    buttonHandled = 0;
+}
+
+if(buttonHighCount >= BUTTON_CONFIRM_READS && !buttonHandled)
+{
+    step_count = 0;
+    buttonHandled = 1;
+}
+```
+A glitch lasting microseconds can't survive three checks spread over half a second, only an actual press can. The button takes a moment longer to register now, but for a manual reset button that doesn't matter.
+
+## Issue 4: ADC reading froze after the first conversion
+
+I wired a potentiometer to PA0 so I could adjust the step goal live on the device, and wrote my own ADC + DMA driver to read it. It read a value once at boot but never updated again no matter how much I turned the knob, even though continuous mode looked correctly set in the register view. Turned out I was missing DMACFG, a separate bit next to DMAEN that tells the ADC to keep sending data through DMA instead of just once, adding that one line fixed it and the pot value started updating live.
+
+## Distance and Calories
+To guess distance, I multiply the step count by an average stride length of 0.75 meters, which is about how far a normal adult moves with each step.
+For calories, I multiply steps by a small fixed number, 0.04 calories per step. This is just an estimate, not a precise measurement. Real fitness trackers like Fitbit do basically the same thing,they guess too so did I.
+
 ## Hardware
 These are the components I used for this project:
 - STM32 NUCLEO-G031K8 microcontroller
@@ -54,11 +101,13 @@ both pins configured as open-drain with alternate function 6.
 
 ## Progress
 Here is where the project is at right now:
-
 - [x] I2C bus working with all 4 devices responding
 - [x] DS3231 driver written from scratch, reads and sets time
 - [x] Battery backup working, time survives power cycle
 - [x] Time displaying live on the OLED (SSD1306) screen
-- [ ] MPU6050 step counting
-- [ ] Calorie and distance tracking
-- [ ] Final watch assembly
+- [x] MPU6050 step counting
+- [x] Button reset working reliably (switched from EXTI interrupt to polled debounce after noise issues)
+- [x] Calorie and distance tracking
+- [x] Buzzer for step goal alert
+- [x] ADC + DMA with potentiometer, live adjustable step goal
+- [ ] PCB design in KiCad
