@@ -416,7 +416,7 @@
         "uuid": "dd8f512d-50cc-4e6a-8ae8-5f0625d96bef"
       }
     ],
-    "used_designators": "U1-3,SW1,R1,BZ1,BT1",
+    "used_designators": "U1-4,U6,SW1,J5,R1-2,BZ1,#PWR1-14,BT1,C2-4",
     "variants": []
   },
   "sheets": [
