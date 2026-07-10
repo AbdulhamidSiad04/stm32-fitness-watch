@@ -99,6 +99,20 @@ These are the components I used for this project:
 All four devices share the same I2C bus on PB9 (SDA) and PA9 (SCL), 
 both pins configured as open-drain with alternate function 6.
 
+## PCB Design
+Moved from breadboard to a real PCB in KiCad, using bare chips instead of breakout modules (STM32G031K8U, MPU-6050, DS3231M, 24LC32), so this can actually live inside a wearable instead of sitting on a breadboard.
+
+Schematic's done, ERC passes clean. Biggest thing I learned here: breakout boards hide a ton of work. Stuff like the MPU6050's CPOUT/REGOUT filter caps, the EEPROM's address pins, even the STM32's own decoupling caps, all of that is already handled for you on a module. Going bare chip means pulling every one of those straight from the datasheet, nothing's default anymore.
+
+Also had to add parts that never existed on the breadboard version:
+- SWD header for programming Nucleo used to handle this
+- I2C pull-up resistors built into the breakout boards before
+- A transistor to drive the buzzer, since it pulls more current than the STM32 GPIO can safely source on its own
+
+All footprints assigned and checked against JLCPCB's stock before moving to layout.
+
+![Schematic](Screenshots/schematics.png)
+
 ## Progress
 Here is where the project is at right now:
 - [x] I2C bus working with all 4 devices responding
@@ -110,4 +124,6 @@ Here is where the project is at right now:
 - [x] Calorie and distance tracking
 - [x] Buzzer for step goal alert
 - [x] ADC + DMA with potentiometer, live adjustable step goal
-- [ ] PCB design in KiCad
+- [x] Schematic design in KiCad all components wired and ERC clean
+- [ ] PCB layout placement + routing
+- [ ] Order from JLCPCB
