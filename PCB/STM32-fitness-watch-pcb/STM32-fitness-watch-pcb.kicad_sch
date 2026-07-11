@@ -5058,6 +5058,12 @@
 		(uuid "3e3efaae-f91f-4838-b061-a68128e045b4")
 	)
 	(junction
+		(at 158.75 49.53)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3ea240ba-340b-4954-abef-f14b5d4118b9")
+	)
+	(junction
 		(at 151.13 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5140,12 +5146,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9bcb3d63-13d2-4afd-8dac-0f567e03f726")
-	)
-	(junction
-		(at 158.75 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9f6cb1d8-86b2-4de7-8804-156af33cf4f3")
 	)
 	(junction
 		(at 68.58 74.93)
@@ -7944,7 +7944,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
 			(at 163.83 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -10341,7 +10341,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
 			(at 187.96 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10550,7 +10550,8 @@
 	)
 	(symbol
 		(lib_id "MPU-6050-A:MPU-6050-A")
-		(at 170.18 139.7 180)
+		(at 170.18 139.7 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10560,7 +10561,7 @@
 		(dnp no)
 		(uuid "e01ca427-7f58-40ac-ae11-fb2860361e52")
 		(property "Reference" "U4"
-			(at 160.274 116.078 0)
+			(at 180.086 116.078 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10570,7 +10571,7 @@
 			)
 		)
 		(property "Value" "MPU-6050-A"
-			(at 165.608 118.11 0)
+			(at 174.752 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
