@@ -113,6 +113,15 @@ All footprints assigned and checked against JLCPCB's stock before moving to layo
 
 ![Schematic](Screenshots/schematics.png)
 
+## PCB Layout
+Placed everything on a ~40x45mm board and routed it. Used copper pours for VCC and GND instead of tracing every single one by hand, top layer VCC, bottom layer GND, then manually routed the rest (I2C bus, GPIO, SWD) on top of that.
+
+Learned the hard way that pours don't always reach every pad automatically, a few connections like the battery connector's GND needed a manual trace even with the pour in place.
+
+DRC passes with 0 errors, just two harmless footprint warnings left.
+
+![PCB Layout](Screenshots/pcbeditor.png)
+
 ## Progress
 Here is where the project is at right now:
 - [x] I2C bus working with all 4 devices responding
@@ -125,5 +134,5 @@ Here is where the project is at right now:
 - [x] Buzzer for step goal alert
 - [x] ADC + DMA with potentiometer, live adjustable step goal
 - [x] Schematic design in KiCad all components wired and ERC clean
-- [ ] PCB layout placement + routing
+- [x] PCB layout placement + routing
 - [ ] Order from JLCPCB
