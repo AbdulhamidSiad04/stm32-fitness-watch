@@ -122,6 +122,11 @@ DRC passes with 0 errors, just two harmless footprint warnings left.
 
 ![PCB Layout](Screenshots/pcbeditor.png)
 
+## PCB Ordering
+Ordered from JLCPCB: 5 bare boards , 2 of them assembled. J1 (OLED connector) and J2 (DHT11 connector) were left off the PCBA order since JLCPCB doesn't stock matching female sockets, those get hand soldered separately once the board arrives. Flashing/debugging will be done through the J3 SWD header using an ST-Link V2.
+
+![3D Viewer](Screenshots/3DViewer.png)
+
 ## Progress
 Here is where the project is at right now:
 - [x] I2C bus working with all 4 devices responding
@@ -135,4 +140,4 @@ Here is where the project is at right now:
 - [x] ADC + DMA with potentiometer, live adjustable step goal
 - [x] Schematic design in KiCad all components wired and ERC clean
 - [x] PCB layout placement + routing
-- [ ] Order from JLCPCB
+- [x] Order from JLCPCB
