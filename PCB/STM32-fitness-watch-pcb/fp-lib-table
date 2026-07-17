@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "logo_image") (type "KiCad") (uri "${KIPRJMOD}/logo_image.pretty") (options "") (descr ""))
+)
