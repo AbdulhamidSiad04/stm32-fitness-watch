@@ -122,7 +122,7 @@ int main(void)
     ////sets the time once
     //myTime.seconds = 00;
     //myTime.minutes = 00;
-    //myTime.hours = 11;
+    //myTime.hours = 2;
     //myTime.day = 3;
     //myTime.date = 12;
     //myTime.month = 8;
