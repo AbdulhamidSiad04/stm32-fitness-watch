@@ -13,6 +13,11 @@ void I2C_Init(I2C_TypeDef *i2c, I2C_Speed speed)
   if (i2c == I2C1)
   {
     RCC->APBENR1 |= RCC_APBENR1_I2C1EN;
+
+    // Select HSI16 as I2C1 kernel clock source (required per RM0444 5.4.21 RCC_CCIPR)
+    // Verify this bit value against your stm32g031xx.h / RM0444 before trusting it
+    RCC->CCIPR &= ~RCC_CCIPR_I2C1SEL;
+    RCC->CCIPR |= RCC_CCIPR_I2C1SEL_0;
   }
   else if (i2c == I2C2)
   {

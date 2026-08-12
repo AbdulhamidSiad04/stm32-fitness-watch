@@ -50,6 +50,10 @@ int main(void)
     // enables the  clocks for GPIO ports i need
     _GPIO_ClockEnable(GPIOA);
     _GPIO_ClockEnable(GPIOB);
+
+    RCC->APBENR2 |= RCC_APBENR2_SYSCFGEN;
+    SYSCFG->CFGR1 |= SYSCFG_CFGR1_PA11_RMP;
+
      FLASH->ACR |= FLASH_ACR_PRFTEN_Msk;     //Enable instruction prefetch  
      FLASH->ACR |= FLASH_ACR_LATENCY_Msk;    //One wait state is used to read a word in the NVM.
 
@@ -78,8 +82,31 @@ int main(void)
     GPIO_SetOpenDrain(GPIOA, 9); // SCL open-drain
     GPIO_SetOpenDrain(GPIOB, 9); // SDA open-drain
 
+    // force SDA/SCL as plain GPIO output temporarily
+    _GPIO_SetPinMode(GPIOA, 9, _GPIO_PinMode_Output);  // SCL
+    _GPIO_SetPinMode(GPIOB, 9, _GPIO_PinMode_Output);  // SDA
+    for(int i = 0; i < 16; i++) {
+        _GPIO_PinClear(GPIOA, 9);  // SCL low
+        utiDelay(1);
+        _GPIO_PinSet(GPIOA, 9);    // SCL high
+        utiDelay(1);
+    }
+    // manual stop condition: SDA low->high while SCL high
+    _GPIO_PinClear(GPIOB, 9);
+    utiDelay(1);
+    _GPIO_PinSet(GPIOA, 9);
+    utiDelay(1);
+    _GPIO_PinSet(GPIOB, 9);
+
+    // NEW: switch pins back to I2C alternate function before I2C_Init
+    GPIO_InitAlternateF(GPIOB, 9, 6);  // back to I2C1_SDA
+    GPIO_InitAlternateF(GPIOA, 9, 6);  // back to I2C1_SCL
+    GPIO_SetOpenDrain(GPIOA, 9);
+    GPIO_SetOpenDrain(GPIOB, 9);
+
     // init I2C1 at 100kHz standard mode via cube mx
     I2C_Init(I2C1, I2C_Standard);
+  
     // 100kHz at 64MHz system clock
     // clears terminal and print header
     _USART_ClearScreen(USART2);
@@ -93,19 +120,19 @@ int main(void)
     DS3231_Time myTime;
 
     ////sets the time once
-    //myTime.seconds = 40;
-    //myTime.minutes = 19;
-    //myTime.hours = 18;
-    //myTime.day = 4;
-    //myTime.date = 10;
-    //myTime.month = 6;
+    //myTime.seconds = 00;
+    //myTime.minutes = 00;
+    //myTime.hours = 11;
+    //myTime.day = 3;
+    //myTime.date = 12;
+    //myTime.month = 8;
     //myTime.year = 26;
     ////Write to it once
     //DS3231_setTime(I2C1,&myTime);
     
     //oled SSD1306 init display
     _SSD1306_DispInit(_SSD1306_OR_UP);
-    //test
+      //test
     // _SSD1306_StringXY(0,0,"Testing");
     //render pushes it to display
     // _SSD1306_Render();
@@ -113,7 +140,6 @@ int main(void)
     MPU6050_init(I2C1);                     //initialized the mpu6050 sensor
     uint8_t whoamI = MPU6050_WhoAmI(I2C1);  //verifies the device is connected and responding to the i2c
     printf("WhoAmI Addy = 0x%02X\r\n",whoamI);
-    
     //Creates an instance of MPU6050_Data struct to hold all the accel,gyro, temp values
     MPU6050_Data mpu_data;
     Timer_SetDelay_us(TIM3);  // sets TIM3 to 1MHz free running
@@ -122,8 +148,10 @@ int main(void)
     while (1)
     {
 
-        uint16_t potRaw = ADC_GetLatest();              // 0 to 4095
-        uint32_t stepGoal = 10 + (potRaw * 9900) / 4095;   // range: 100 to 10000
+        uint16_t potRaw = ADC_GetLatest();             // 0 to 4095
+        static uint16_t potSmoothed = 0;
+        potSmoothed = (potSmoothed * 7 + potRaw) / 8;  // simple exponential smoothing
+        uint32_t stepGoal = 10 + (potSmoothed * 9900) / 4095;   // range: 100 to 10000
         //will keep reading the time
         DS3231_getTime(I2C1,&myTime);
         
@@ -190,6 +218,7 @@ int main(void)
         sprintf(goalStr, "Goal: %lu", stepGoal);
         _SSD1306_StringXY(0, 6, goalStr);   
         _SSD1306_Render();
+
         utiDelay(100);
 
         if(_GPIO_GetPinIState(GPIOB, 4))  
@@ -217,7 +246,7 @@ int main(void)
         }
 
   }
-}
+}            
 
 /********************************************************************
   Functions
@@ -230,6 +259,3 @@ void SysTick_Handler(void)
 {
     // this runs every 1[ms]
 }
-
-
-
