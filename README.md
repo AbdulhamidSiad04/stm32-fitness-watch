@@ -1,5 +1,8 @@
 # stm32-fitness-watch
-A wearable fitness tracker I built from scratch using an STM32 microcontroller. Counts steps, tracks distance and calories, and shows the time on a small OLED display. Firmware written in bare metal C using my own custom drivers for I2C, GPIO, timers, and UART
+
+fitness tracker I build from scratch using STM32G031 microcontroller, from breadboard prototype to custom 2 layered PCB design in KiCAD, and assembled by JLCPCB.
+It counts steps via accelerometer, tracks distance and calories, it also displays the exact time on OLED and logs humidity and temperature through a DHT11 sensor and the user can set the step goal using build in pot on the PCB.
+All the firmware is bare metal C, no HAL was used and no STM32 CubeMX generated code was used, with custom written libraries for I2C, GPIO, USART, Timers, ADC/DMA, and Clock configs, plus device drivers written from scratch for the DHT11, DS3231, MPU6050, and SSD1306, all built directly against the register maps.  The RTC (DS3231 + CR2032) basically holds on to the real time clock even when the board is unplugged, the OLED and DHt11 are connected through hand soldered headers, and the whole power and regulator stage were designed and build from the groud up.
 
 ## Issue 1: DS3231 not responding on I2C
 
@@ -19,7 +22,7 @@ GPIOA->OTYPER |= (1 << 9);  // SCL open-drain and just shifts 1 to 9 postions le
 
 GPIOB->OTYPER |= (1 << 9);  // SDA open-drain
 
-![Open Drain Problem](Screenshots/opendrain_problem.png) all_addresses_show
+![Open Drain Problem](Screenshots/opendrain_problem.png) 
 
 Immediately all three DS3231 modules came back to life and the scanner 
 found 0x68. 
@@ -88,15 +91,38 @@ I wired a potentiometer to PA0 so I could adjust the step goal live on the devic
 To guess distance, I multiply the step count by an average stride length of 0.75 meters, which is about how far a normal adult moves with each step.
 For calories, I multiply steps by a small fixed number, 0.04 calories per step. This is just an estimate, not a precise measurement. Real fitness trackers like Fitbit do basically the same thing,they guess too so did I.
 
+## Issue 5: I2C bus completely dead on two separately assembled PCBs the SDA stuck low while SCL was high.
+
+Once the boards arrived and were assembled, the whole I2C bus was dead. SDA read close to 0V no matter what powered the board, while SCL looked fine. I checked resistance from SDA to GND on every chip (STM32, MPU6050, DS3231, EEPROM) and the pull up resistor itself, everything came back around 4.7k like it should, no short. This happened the exact same way on two boards, so it wasn't a one off soldering mistake.
+
+After a lot of scope work with a AD2, I found the real cause. On the STM32G031K8U's UFQFPN32 package, PA9 doesn't get its own physical pin. Pin 22 defaults to carrying PA11 instead, and PA9 only shows up there if you turn on a remap using the PA11_RMP bit in SYSCFG_CFGR1. My code never set that bit, so I2C1_SCL was never actually reaching the pin I had wired, which broke the whole bus.
+
+Fixed it by adding this before any GPIO or I2C setup:
+
+```c
+RCC->APBENR2 |= RCC_APBENR2_SYSCFGEN;
+SYSCFG->CFGR1 |= SYSCFG_CFGR1_PA11_RMP;
+```
+Right after flashing this, SDA and SCL both settled at a clean 3.3V, the bus started toggling, and the OLED lit up for the first time on the PCB.
+
+Lesson learned: on smaller STM32 packages, watch for bracketed pin names like PA11 [PA9] in the datasheet pinout. That bracket means the pin is shared and needs a manual remap, it won't just work by default even if the schematic and code both call it PA9.
+
+![SDA & SCL toggling ](Screenshots/sda_scl_toggle.png) 
+
 ## Hardware
 These are the components I used for this project:
-- STM32 NUCLEO-G031K8 microcontroller
+- STM32G031K8U6 microcontroller (started on a NUCLEO-G031K8 dev board, moved to the bare chip on the final PCB)
 - MPU6050 accelerometer for step counting
 - SSD1306 128x64 OLED display to show the time and stats
-- DS3231 real time clock with CR2032 battery backup so it keeps time when unplugged
+- DS3231M real time clock with CR2032 battery backup so it keeps time when unplugged
 - AT24C32 EEPROM for storing data
+- DHT11 temperature/humidity sensor
+- Push button for manual step counter reset
+- Potentiometer for live adjustable step goal (read by ADC + DMA)
+- Buzzer (driven through a 2N3904 transistor) for step goal alerts
+- 3.7V LiPo battery with a TP4056 charging module
 
-All four devices share the same I2C bus on PB9 (SDA) and PA9 (SCL), 
+All four I2C devices share the same bus on PB9 (SDA) and PA9 (SCL), 
 both pins configured as open-drain with alternate function 6.
 
 ## PCB Design
@@ -122,10 +148,23 @@ DRC passes with 0 errors, just two harmless footprint warnings left.
 
 ![PCB Layout](Screenshots/pcbeditor.png)
 
+![3D Viewer](Screenshots/3DViewer.png)
 ## PCB Ordering
 Ordered from JLCPCB: 5 bare boards , 2 of them assembled. J1 (OLED connector) and J2 (DHT11 connector) were left off the PCBA order since JLCPCB doesn't stock matching female sockets, those get hand soldered separately once the board arrives. Flashing/debugging will be done through the J3 SWD header using an ST-Link V2.
 
-![3D Viewer](Screenshots/3DViewer.png)
+![JLCPCB Order](Screenshots/jlppcb_fabricated.png)
+
+## The PCB Board
+Finally arrived, this is before any hand soldering
+![The PCB Board](Screenshots/theboard.png)
+
+## Final Result
+The following shows final PCB look and a video demo of how it works
+
+![Final Result ](Screenshots/working_pcb_board.png)
+
+[Watch the demo video here](https://drive.google.com/file/d/1-UUB220Etsmz94f5EeDq-6f0Nq-yqpex/view?usp=sharing)
+
 
 ## Progress
 Here is where the project is at right now:
@@ -141,3 +180,7 @@ Here is where the project is at right now:
 - [x] Schematic design in KiCad all components wired and ERC clean
 - [x] PCB layout placement + routing
 - [x] Order from JLCPCB
+- [x] Board assembled, J1/J2 hand soldered
+- [x] Fixed AMS1117 regulator issue
+- [x] Fixed dead I2C bus on PCB caused by PA9/PA11 pin remap
+- [x] Full firmware running on final PCB 
