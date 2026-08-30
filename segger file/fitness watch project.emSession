@@ -23,6 +23,8 @@
  <Project>
   <ProjectSessionItem path="fitness watch project"/>
   <ProjectSessionItem path="fitness watch project;fitness watch project"/>
+  <ProjectSessionItem path="fitness watch project;fitness watch project;CMSIS Files"/>
+  <ProjectSessionItem path="fitness watch project;fitness watch project;Script Files"/>
   <ProjectSessionItem path="fitness watch project;fitness watch project;Source Files"/>
   <ProjectSessionItem path="fitness watch project;fitness watch project;System Files"/>
  </Project>
@@ -57,23 +59,27 @@
   <Watches active="0" update="Never"/>
  </Watch4>
  <Files>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="297" useTextEdit="1" path="../Lib/gpio.c" left="0" top="254" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="44" useTextEdit="1" path="../Lib/gpio.h" left="0" top="16" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="57" y="32" useTextEdit="1" path="../Lib/i2c.c" left="0" top="0" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="5665" useTextEdit="1" path="STM32G0xx/Device/Include/stm32g031xx.h" left="0" top="5646" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="44" y="207" useTextEdit="1" path="../Lib/gpio.c" left="0" top="179" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="72" y="54" useTextEdit="1" path="../Lib/gpio.h" left="0" top="33" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="28" y="222" useTextEdit="1" path="../Lib/i2c.c" left="0" top="102" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="7220" useTextEdit="1" path="STM32G0xx/Device/Include/stm32g031xx.h" left="0" top="7202" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="9" y="42" useTextEdit="1" path="../Lib/SSD1306.h" left="0" top="10" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="13" y="25" useTextEdit="1" path="../Lib/ds3231.h" left="0" top="0" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="1" y="587" useTextEdit="1" path="../Lib/SSD1306.c" left="0" top="544" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="38" y="100" useTextEdit="1" path="../Lib/ds3231.c" left="0" top="84" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="14" y="2" useTextEdit="1" path="../Lib/dht11.c" left="0" top="0" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="26" y="121" useTextEdit="1" path="main.c" left="0" selected="1" top="109" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="38" y="100" useTextEdit="1" path="../Lib/ds3231.c" left="0" top="93" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="14" y="2" useTextEdit="1" path="../Lib/dht11.c" left="0" top="114" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="55" y="252" useTextEdit="1" path="main.c" left="0" top="232" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="60" y="47" useTextEdit="1" path="../Lib/adc.c" left="0" top="29" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="24" y="14" useTextEdit="1" path="../Lib/adc.h" left="0" top="0" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="11" y="291" useTextEdit="1" path="../Lib/usart.c" left="0" top="255" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="31" y="75" useTextEdit="1" path="../Lib/usart.c" left="0" selected="1" top="66" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="16" y="43" useTextEdit="1" path="../Lib/i2c.h" left="0" top="6" codecName="Default"/>
-  <SessionOpenFile windowGroup="DockEditLeft" x="1" y="138" useTextEdit="1" path="../Lib/mpu6050.c" left="0" top="95" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="54" useTextEdit="1" path="../Lib/mpu6050.c" left="0" top="18" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="1" y="422" useTextEdit="1" path="../Lib/clock.c" left="0" top="379" codecName="Default"/>
   <SessionOpenFile windowGroup="DockEditLeft" x="21" y="18" useTextEdit="1" path="../Lib/clock.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="15" y="26" useTextEdit="1" path="../Lib/mpu6050.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="28" y="224" useTextEdit="1" path="STM32G0xx/Source/stm32g031xx_Vectors.s" left="0" top="177" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="3" y="24" useTextEdit="1" path="STM32G0xx/Device/Include/stm32g0xx.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="STM32G0xx/Device/Source/system_stm32g0xx.c" left="0" top="304" codecName="Default"/>
  </Files>
  <EMStudioWindow activeProject="fitness watch project" fileDialogDefaultFilter="*.c" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="" debugSearchPath="" autoConnectCapabilities="3199"/>
 </session>

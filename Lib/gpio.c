@@ -96,9 +96,10 @@ int _GPIO_SetPinMode (GPIO_TypeDef * pPort, int PinNumber, _GPIO_PinMode mode)
                                                                      //mask 0b11 : 3decimal shifted left by 2*pinNumber given and invert it      
      pPort->MODER |= (mode << (2 * PinNumber));                      //Write The requested mode to into that 2bit field that's empty
      return 0;
-                                                                      //and lined up ready to take values                                                           //To use it user provides port(GPIOB,GPIOA...),PinNumber(0,1,2..),mode(input,output..)
+                                                                      //and lined up ready to take values                              
+                                                                      //To use it user provides port(GPIOB,GPIOA...),PinNumber(0,1,2..),mode(input,output..)
 }
-
+  
 /// @brief 
 // Validate that the port pin is valid (0-15)
 // Use the ODR register of the provided port to toggle the pin state (XOR operation)
@@ -193,7 +194,19 @@ int _GPIO_GetPinOState (GPIO_TypeDef * pPort, int PinNumber){
     }
     if((pPort->ODR & (0b1 << PinNumber)) !=0) return 1;
     else return 0;
+}
 
+
+int _GPIO_SetPinOState (GPIO_TypeDef * pPort, int PinNumber, int state){
+    if(!pPort || PinNumber < 0 ||PinNumber > 15) 
+    {
+        printf("Out of Range Value");                                //Just a save guard for pointer is null or pin is out side of  0-15 range
+        return 0;
+    }
+   
+    if(state) pPort->BSRR = 1<< PinNumber;       // bit sets high cuz 0-15 does that
+    else pPort-> BSRR = (1 << (PinNumber + 16)); // bit resets and becomes low cuz 16-31 does that
+    return 0;
 }
 
 
@@ -253,7 +266,7 @@ void GPIO_SetOpenDrain(GPIO_TypeDef* pPort, int PinNumber)
     }
     // OTYPER register: 0 = push-pull (default), 1 = open-drain
     // 1 bit per pin so just shift 1 by PinNumber same as ODR
-    pPort->OTYPER |= (1 << PinNumber);
+    pPort->OTYPER |= (0b1 << PinNumber);
 }
 
 /// @brief Sets internal pull-up or pull-down resistor on a GPIO pin
