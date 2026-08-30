@@ -107,8 +107,23 @@ Right after flashing this, SDA and SCL both settled at a clean 3.3V, the bus sta
 
 Lesson learned: on smaller STM32 packages, watch for bracketed pin names like PA11 [PA9] in the datasheet pinout. That bracket means the pin is shared and needs a manual remap, it won't just work by default even if the schematic and code both call it PA9.
 
+## Issue 6: I2C1 Clock defaulting to PCLK instead of the HSI16.
+Even after fixing the pin remap, SCL line was still not toggling it was just flat, I loaded I2C1 peripheral's TIMINGR register with 0x00503D58 the 100KHz, that value
+is calculated assuming  a 16Mhz clock HSI16, but I never configured which actually feeds the I2C1, and the default to my chip for I2C1 is PCLK which at the time was running 
+at 64MHz that's 4 times mismatch.
+Fixed by selecting HSI16 as I2C1's clock source in the RCC_CCIPR register by doing the normal clear then set pattern, implemented that in my I2C_init()
+
+```c
+RCC->CCIPR &= ~RCC_CCIPR_I2C1SEL;
+RCC->CCIPR |= RCC_CCIPR_I2C1SEL_0;
+```
+Lesson learned: TIMINGR values are valid only for specific clock freq,so when datasheet or cubeMX give TIMINGR value check what clock it assumes and select that clock,
+the default isn't always the correct one.
 ![SDA & SCL toggling ](Screenshots/sda_scl_toggle.png) 
 
+## Breadboard Prototype
+Started on NUCLEO-G031K8 dev board, before moving to bare chips on a custom PCB.
+<img src="Screenshots/finalbreadboard.jpg" width="500">
 ## Hardware
 These are the components I used for this project:
 - STM32G031K8U6 microcontroller (started on a NUCLEO-G031K8 dev board, moved to the bare chip on the final PCB)
