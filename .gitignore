@@ -1,2 +1,8 @@
-*.agdai
-**/MAlonzo/**
+# SEGGER Embedded Studio build output
+**/Output/
+
+# KiCad backups and lock files
+*-backups/
+*.lck
+~*.lck
+fp-info-cache

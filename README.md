@@ -1,8 +1,8 @@
-# stm32-fitness-watch
+# STM32 Fitness Tracker
 
-fitness tracker I build from scratch using STM32G031 microcontroller, from breadboard prototype to custom 2 layered PCB design in KiCAD, and assembled by JLCPCB.
-It counts steps via accelerometer, tracks distance and calories, it also displays the exact time on OLED and logs humidity and temperature through a DHT11 sensor and the user can set the step goal using build in pot on the PCB.
-All the firmware is bare metal C, no HAL was used and no STM32 CubeMX generated code was used, with custom written libraries for I2C, GPIO, USART, Timers, ADC/DMA, and Clock configs, plus device drivers written from scratch for the DHT11, DS3231, MPU6050, and SSD1306, all built directly against the register maps.  The RTC (DS3231 + CR2032) basically holds on to the real time clock even when the board is unplugged, the OLED and DHt11 are connected through hand soldered headers, and the whole power and regulator stage were designed and build from the groud up.
+A fitness tracker I built from scratch on an STM32G031 microcontroller, taken from a breadboard prototype to a custom 2-layer PCB designed in KiCad and assembled by JLCPCB.
+It counts steps with an accelerometer, tracks distance and calories, shows the time on an OLED, reads humidity and temperature from a DHT11 sensor, and lets the user set the step goal with a built-in pot on the PCB.
+All the firmware is bare-metal C, with no HAL and no CubeMX-generated code, with custom written libraries for I2C, GPIO, USART, Timers, ADC/DMA, and Clock configs, plus device drivers written from scratch for the DHT11, DS3231, MPU6050, and SSD1306, all built directly against the register maps.  The RTC (DS3231 + CR2032) keeps the time even when the board is unplugged, the OLED and DHT11 connect through hand-soldered headers, and the whole power and regulator stage was designed from the ground up.
 
 ## Issue 1: DS3231 not responding on I2C
 
@@ -28,7 +28,7 @@ Immediately all three DS3231 modules came back to life and the scanner
 found 0x68. 
 
 Lesson learned: always configure I2C pins as open-drain, 
-push-pull will silently damage devices and waste a lot of debugging time.
+with push-pull the MCU fights the other devices on the bus (bus contention), and it can waste a lot of debugging time.
 
 ---
 
@@ -46,7 +46,7 @@ unique address and everything shows up cleanly on the scanner.
 
 ## Issue 3: Button reset triggering randomly during movement (false EXTI interrupts)
 
-I wired a button to PB4 using an EXTI interrupt that triggers on the rising edge to reset the step counter. It worked fine when the board was sitting still, but the moment I started walking with it, step_count would randomly drop to 0 then backs up to 1 , and it kept of doing that even though I never touched the button.
+I wired a button to PB4 using an EXTI interrupt that triggers on the rising edge to reset the step counter. It worked fine when the board was sitting still, but the moment I started walking with it, step_count would randomly drop to 0 and then back up to 1, and it kept doing that even though I never touched the button.
 
 I checked the wiring first. DMM showed a clean 0V at rest and 3.3V when pressed, so the connection itself was fine. My next guess was electrical noise getting picked up on the PB4 wire, probably from the I2C lines or the MPU6050 sitting right next to it, since the false resets seemed to happen mostly during movement.
 
@@ -89,7 +89,7 @@ I wired a potentiometer to PA0 so I could adjust the step goal live on the devic
 
 ## Distance and Calories
 To guess distance, I multiply the step count by an average stride length of 0.75 meters, which is about how far a normal adult moves with each step.
-For calories, I multiply steps by a small fixed number, 0.04 calories per step. This is just an estimate, not a precise measurement. Real fitness trackers like Fitbit do basically the same thing,they guess too so did I.
+For calories, I multiply steps by a small fixed number, 0.04 calories per step. This is just an estimate, not a precise measurement. Commercial fitness trackers estimate these too, just with more inputs.
 
 ## Issue 5: I2C bus completely dead on two separately assembled PCBs the SDA stuck low while SCL was high.
 

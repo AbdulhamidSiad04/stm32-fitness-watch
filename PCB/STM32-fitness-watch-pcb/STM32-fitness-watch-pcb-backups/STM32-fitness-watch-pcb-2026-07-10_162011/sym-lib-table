@@ -1,5 +1,0 @@
-(sym_lib_table
-	(version 7)
-	(lib (name "MPU-6050-A") (type "KiCad") (uri "${KIPRJMOD}/MPU-6050-A/MPU-6050-A.kicad_sym") (options "") (descr ""))
-	(lib (name "S8421-45R") (type "KiCad") (uri "${KIPRJMOD}/S8421-45R/S8421-45R.kicad_sym") (options "") (descr ""))
-)
